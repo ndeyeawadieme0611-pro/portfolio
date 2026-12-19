@@ -38,7 +38,7 @@ L'architecture détaillée et les décisions sont dans `docs/architecture.md`.
 |---|---|
 | Frontend | React + TypeScript + Vite, Tailwind CSS v4, TanStack Query, React Router |
 | Tests front | Vitest + Testing Library, ESLint |
-| Backend | Python 3.12, FastAPI, Pydantic Settings, SQLAlchemy 2, Alembic, driver `psycopg` (v3) |
+| Backend | Python 3.14 (stable, en phase bugfix), FastAPI, Pydantic Settings, SQLAlchemy 2, Alembic, driver `psycopg` (v3) |
 | Tests back | pytest + httpx, ruff (lint + format) |
 | Gestion deps Python | `uv` |
 | Base | PostgreSQL 16 (conteneur en local, Neon en prod) |
