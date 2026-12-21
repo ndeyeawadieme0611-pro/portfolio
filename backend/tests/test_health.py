@@ -22,3 +22,9 @@ def test_cors_blocks_unknown_origin():
     response = client.get("/health", headers={"Origin": "https://site-malveillant.com"})
 
     assert "access-control-allow-origin" not in response.headers
+
+
+def test_health_exposes_version():
+    response = client.get("/health")
+
+    assert "version" in response.json()

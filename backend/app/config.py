@@ -6,6 +6,7 @@ class Settings(BaseSettings):
 
     environment: str = "local"
     frontend_urls: str = "http://localhost:5173"
+    git_sha: str = "dev"
 
     @property
     def cors_origins(self) -> list[str]:

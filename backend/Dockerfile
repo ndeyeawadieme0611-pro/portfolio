@@ -24,6 +24,9 @@ COPY --from=builder --chown=appuser:appuser /app /app
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 
+ARG GIT_SHA=dev
+ENV GIT_SHA=${GIT_SHA}
+
 USER appuser
 EXPOSE 8000
 
