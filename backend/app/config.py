@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     environment: str = "local"
     frontend_urls: str = "http://localhost:5173"
     git_sha: str = "dev"
+    database_url: str = "postgresql+psycopg://app:app@localhost:5433/app"
 
     @property
     def cors_origins(self) -> list[str]:
