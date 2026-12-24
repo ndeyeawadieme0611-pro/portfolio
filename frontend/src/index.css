@@ -93,6 +93,21 @@
   }
 }
 
+/* Apparition au défilement (RevealItem). Sans « mouvement réduit » seulement : sinon, rien n'est
+   jamais caché et le contenu s'affiche directement. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+  }
+
+  .reveal[data-visible='false'] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
 @keyframes grid-drift {
   to {
     transform: translate(18px, 18px);

@@ -1,16 +1,14 @@
 import { useCv } from '../api/useCv'
-import { ApiStatus } from '../components/ApiStatus'
 import { AvailabilityBadge } from '../components/AvailabilityBadge'
 import { HeroActions } from '../components/HeroActions'
 import { ProfilePhoto } from '../components/ProfilePhoto'
 import { ProjectsConsole } from '../components/ProjectsConsole'
+import { ProjectsSection } from '../components/ProjectsSection'
 import { TypedText } from '../components/TypedText'
+import { THIS_SITE } from '../site'
 
 // Choix éditorial de docs/design.md (section 8), pas une copie des compétences de cv.yaml.
 const MAIN_TECHS = ['Kubernetes', 'Docker', 'AWS', 'Python', 'CI/CD']
-
-// Ce projet est le site lui-même : il n'apparaît pas dans la console.
-const THIS_SITE = 'portfolio-devops'
 
 const PHOTO = __HAS_PHOTO__ ? '/photo.webp' : null
 
@@ -46,20 +44,16 @@ export function Home() {
                 </li>
               ))}
             </ul>
-            <div className="mt-8 mb-6">
+            <div className="mt-8">
               <HeroActions profile={profile} />
             </div>
-            <ApiStatus />
           </div>
-          {/* Cible provisoire de « Voir mes projets », en attendant la section Projets phares. */}
-          <div
-            id="projets"
-            className="min-w-0 scroll-mt-20 lg:col-start-2 lg:row-start-2 lg:self-start"
-          >
+          <div className="min-w-0 lg:col-start-2 lg:row-start-2 lg:self-start">
             <ProjectsConsole projects={consoleProjects} />
           </div>
         </div>
       </section>
+      <ProjectsSection projects={projects} />
     </>
   )
 }

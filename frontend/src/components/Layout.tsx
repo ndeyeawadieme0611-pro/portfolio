@@ -1,4 +1,5 @@
 import { Link, Outlet } from 'react-router'
+import { Footer } from './Footer'
 import { ThemeToggle } from './ThemeToggle'
 
 export function Layout() {
@@ -16,6 +17,7 @@ export function Layout() {
       <main>
         <Outlet />
       </main>
+      <Footer />
     </>
   )
 }
