@@ -113,7 +113,7 @@ projects:
     results: 22 comparaisons sur 22 identiques à grep -E ; KMP 2,6 fois plus rapide que l'automate sur un mot simple.
     learnings: Un test qui compare le programme complet à une référence trouve des bugs que les tests unitaires ne voient pas.
     stack: [Python, pytest]
-    repo_url: https://github.com/maissa-saad/DAAR_PROJET_01
+    repo_url: https://github.com/ndeyeawadieme0611-pro/DAAR_PROJET_01
     featured: false
 
   - slug: kubeedge-iot
@@ -160,7 +160,7 @@ projects:
     results: null
     learnings: null
     stack: [React, Node.js, Express, MongoDB, Docker, JWT, WebSocket, GitLab CI/CD]
-    repo_url: null
+    repo_url: https://github.com/Ousmaneracinely/projetalumniesp
     featured: true
 
 skills:
