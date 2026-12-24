@@ -1,5 +1,6 @@
 import { useCv } from '../api/useCv'
 import { ApiStatus } from '../components/ApiStatus'
+import { AvailabilityBadge } from '../components/AvailabilityBadge'
 import { HeroActions } from '../components/HeroActions'
 import { ProfilePhoto } from '../components/ProfilePhoto'
 import { ProjectsConsole } from '../components/ProjectsConsole'
@@ -33,6 +34,7 @@ export function Home() {
               <span className="text-accent">$</span> whoami
             </p>
             <h1 className="mt-3 text-4xl font-semibold md:text-5xl">{profile.full_name}</h1>
+            <AvailabilityBadge availability={profile.availability} />
             <p className="mt-4 text-lg font-medium">
               <TypedText text={profile.headline} />
             </p>
