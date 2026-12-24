@@ -98,7 +98,7 @@ projects:
     results: Recherche par mot-clé en moins de 10 ms sur toute la bibliothèque, contre environ 10 s pour une lecture des textes sur 200 livres.
     learnings: La qualité des données compte autant que les algorithmes (dédoublonnage, choix du seuil du graphe).
     stack: [Python, FastAPI, PostgreSQL, Vue.js, Nginx, Docker Compose, AWS EC2, GitHub Actions]
-    repo_url: null
+    repo_url: https://github.com/ndeyeawadieme0611-pro/DAAR_PROJET_02
     featured: false
 
   - slug: clone-egrep
@@ -144,7 +144,7 @@ projects:
     results: null
     learnings: null
     stack: [Python, FastAPI, React, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, Railway, Vercel]
-    repo_url: null
+    repo_url: https://github.com/ndeyeawadieme0611-pro/film-catalog
     featured: true
 
   - slug: tekkilink
