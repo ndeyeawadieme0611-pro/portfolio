@@ -2,6 +2,7 @@ import { useCv } from '../api/useCv'
 import { AvailabilityBadge } from '../components/AvailabilityBadge'
 import { BackToTop } from '../components/BackToTop'
 import { CertificationsSection } from '../components/CertificationsSection'
+import { ContactSection } from '../components/ContactSection'
 import { HeroActions } from '../components/HeroActions'
 import { JourneySection } from '../components/JourneySection'
 import { ProfilePhoto } from '../components/ProfilePhoto'
@@ -64,6 +65,7 @@ export function Home() {
       <JourneySection experiences={experiences} education={education} />
       <SkillsSection skills={skills} />
       <CertificationsSection certifications={certifications} />
+      <ContactSection linkedinUrl={profile.linkedin_url} />
       <BackToTop after="presentation" />
     </>
   )

@@ -9,7 +9,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-6 gap-y-3 px-4 py-6 text-sm text-muted">
+      {/* Mobile : marge en bas, pour que « retour en haut » ne recouvre pas les liens. */}
+      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-6 gap-y-3 px-4 pt-6 pb-20 text-sm text-muted md:pb-6">
         <p>Ce site est déployé automatiquement</p>
         {repoUrl && (
           <a href={`${repoUrl}/actions/workflows/ci.yml`} target="_blank" rel="noreferrer">
