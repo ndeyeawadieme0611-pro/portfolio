@@ -9,8 +9,7 @@ L'architecture détaillée et les décisions sont dans `docs/architecture.md`.
 - Cadre : UE « Outils logiciels DevOps & CI/CD ». Le projet doit démontrer une chaîne DevOps complète : dev local conteneurisé, CI, CD, prod gratuite, base de données, IaC.
 - Public du site : recruteurs. Priorités : affichage instantané, sobriété, fiabilité.
 - **C'est un portfolio, pas seulement un CV** : les projets sont au centre (voir ADR-07). Ordre de la page d'accueil : accroche + liens (LinkedIn, GitHub, CV PDF) → projets phares → expériences / formation / compétences / certifications → contact.
-- **Le design n'est pas encore défini** : ne pas l'inventer, attendre la section « Design » de ce fichier.
-- **Rendu le 8 janvier 2027** (projet + rapport Canva). Approche « walking skeleton » : un squelette déployé en prod avec CI/CD dès le 23 décembre, puis les fonctionnalités par-dessus. Priorités : phases 0 à 6 obligatoires ; 5b et Lighthouse si possible ; phase 7 (Terraform) seulement s'il reste du temps.
+- **Le design est défini dans `docs/design.md`** (beige et violet doux, thème clair/sombre, photo, badges CI/CD, logos de technologies, schémas d'architecture animés, animations légères). Le suivre strictement ; demander avant tout choix visuel non couvert.
 
 ## Façon de travailler (important)
 
@@ -26,6 +25,7 @@ L'architecture détaillée et les décisions sont dans `docs/architecture.md`.
 4. **Aucun secret dans le code ni dans git.** Toute config passe par des variables d'environnement. Maintenir `.env.example` à jour ; `.env` est dans `.gitignore`.
 5. Chaque endpoint de l'API a au moins un test. Pas de phase terminée avec des tests rouges.
 6. Si une décision n'est pas couverte par ce fichier ou par `docs/architecture.md`, **me demander** plutôt que deviner.
+7. **Travail sur une issue avec Claude Code :** je crée l'issue et la branche moi-même. Tu travailles uniquement dans le périmètre de l'issue indiquée, tu lances les tests et le lint, puis tu t'arrêtes et tu me résumes les fichiers modifiés. **Tu ne committes pas et tu ne pousses pas** : je relis le diff, je committe et j'ouvre la PR.
 
 ## Environnement de dev
 
@@ -38,7 +38,7 @@ L'architecture détaillée et les décisions sont dans `docs/architecture.md`.
 |---|---|
 | Frontend | React + TypeScript + Vite, Tailwind CSS v4, TanStack Query, React Router |
 | Tests front | Vitest + Testing Library, ESLint |
-| Backend | Python 3.14 (stable, en phase bugfix), FastAPI, Pydantic Settings, SQLAlchemy 2, Alembic, driver `psycopg` (v3) |
+| Backend | Python 3.12, FastAPI, Pydantic Settings, SQLAlchemy 2, Alembic, driver `psycopg` (v3) |
 | Tests back | pytest + httpx, ruff (lint + format) |
 | Gestion deps Python | `uv` |
 | Base | PostgreSQL 16 (conteneur en local, Neon en prod) |
