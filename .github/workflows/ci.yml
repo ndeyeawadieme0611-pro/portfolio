@@ -38,7 +38,7 @@ jobs:
         working-directory: backend
     steps:
       - name: Checkout du code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Installer uv et Python
         uses: astral-sh/setup-uv@v7
