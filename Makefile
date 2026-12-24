@@ -1,6 +1,6 @@
 # Les recettes commencent par ">" au lieu d'une tabulation (évite les erreurs de copier-coller)
 .RECIPEPREFIX := >
-.PHONY: up down logs ps test lint db-shell reset-db migrate seed
+.PHONY: up down logs ps test lint db-shell reset-db migrate seed test-integration
 
 up:        ## Lance l'API et PostgreSQL
 > docker compose up --build -d
@@ -34,3 +34,9 @@ migrate:   ## Applique les migrations sur la base Docker locale
 
 seed:      ## Charge data/cv.yaml dans la base Docker locale
 > cd backend && DATABASE_URL=$(LOCAL_DB) uv run python -m app.seed
+
+TEST_DB := postgresql+psycopg://app:app@localhost:5433/app_test
+
+test-integration:  ## Tests d'intégration sur une base PostgreSQL DÉDIÉE (app_test)
+> docker compose exec db createdb -U app app_test 2>/dev/null || true
+> cd backend && TEST_DATABASE_URL=$(TEST_DB) uv run pytest -v

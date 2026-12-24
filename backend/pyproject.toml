@@ -37,9 +37,10 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["alembic/versions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
-[tool.ruff.lint.per-file-ignores]
-"alembic/versions/*" = ["E501", "UP"]
+[tool.ruff.lint.isort]
+known-third-party = ["alembic"]
