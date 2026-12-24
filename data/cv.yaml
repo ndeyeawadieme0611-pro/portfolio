@@ -66,7 +66,7 @@ projects:
     learnings: Versionner l'infrastructure et la base comme le code, et toujours vérifier la cible avant une migration (post-mortem documenté).
     stack: [Python, FastAPI, PostgreSQL, Alembic, React, Docker, GitHub Actions, GHCR, Render]
     repo_url: https://github.com/ndeyeawadieme0611-pro/portfolio
-    featured: true
+    featured: false
 
   - slug: cloud-hybride-bancaire
     title: Cloud hybride pour un groupe bancaire
@@ -82,38 +82,7 @@ projects:
     results: Délai de livraison d'une VM réduit de 2 à 3 semaines à 7 minutes (Linux) et 12 minutes (Windows).
     learnings: null
     stack: [Proxmox VE, OpenTofu, Ansible, cloud-init, Kubernetes (K3s), Prometheus, Grafana, GitLab CI]
-    repo_url: null
-    featured: true
-
-  - slug: kubeedge-iot
-    title: Architecture Cloud/Edge pour l'IoT avec KubeEdge
-    summary: Pilotage depuis le cloud de capteurs IoT émulés, avec ajustement automatique des ressources selon la latence.
-    context: Projet de M1, Sorbonne Université, équipe de 4. Février - mai 2026.
-    role: Développement du mapper CoAP et mise en place du HPA
-    details: |-
-      - Cluster Kubernetes (K3s) et KubeEdge sur 3 machines virtuelles (cloud, edge, émulation IoT), K3s et KubeEdge compilés localement.
-      - Capteurs émulés avec Cooja / Contiki-NG sur un réseau IPv6 RPL.
-      - Connecteurs (mappers) MQTT et CoAP développés en Go à partir du mapper framework de KubeEdge.
-      - Mesure du temps de réponse (RTT) par les capteurs, exposée à Prometheus puis au Horizontal Pod Autoscaler via Prometheus Adapter.
-    results: Quand le RTT moyen passe d'environ 400 ms à plus de 5 s, le HPA augmente automatiquement l'application de 1 à 3 pods.
-    learnings: null
-    stack: [Kubernetes (K3s), KubeEdge, Go, MQTT, CoAP, Prometheus, Contiki-NG, Cooja, IPv6]
-    repo_url: null
-    featured: true
-
-  - slug: cinedb
-    title: CineDB, application web de catalogue de films
-    summary: Application full-stack conteneurisée, orchestrée sous Kubernetes et déployée en continu.
-    context: Projet de M1, Sorbonne Université, équipe de 3. Avril - mai 2026.
-    role: Responsable DevOps
-    details: |-
-      - API REST FastAPI avec authentification JWT et cache Redis, front React.
-      - Docker Compose (4 services avec healthchecks) puis Kubernetes / Minikube (ConfigMaps, Secrets, Ingress, HPA).
-      - Pipeline GitHub Actions : build, tests et déploiement sur Railway (API) et Vercel (front).
-    results: null
-    learnings: null
-    stack: [Python, FastAPI, React, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, Railway, Vercel]
-    repo_url: null
+    repo_url: https://gitlab.com/bits-cloud/RCN-Cloud-Platform
     featured: true
 
   - slug: moteur-recherche-bibliotheque
@@ -147,6 +116,37 @@ projects:
     repo_url: https://github.com/maissa-saad/DAAR_PROJET_01
     featured: false
 
+  - slug: kubeedge-iot
+    title: Architecture Cloud/Edge pour l'IoT avec KubeEdge
+    summary: Pilotage depuis le cloud de capteurs IoT émulés, avec ajustement automatique des ressources selon la latence.
+    context: Projet de M1, Sorbonne Université, équipe de 4. Février - mai 2026.
+    role: Développement du mapper CoAP et mise en place du HPA
+    details: |-
+      - Cluster Kubernetes (K3s) et KubeEdge sur 3 machines virtuelles (cloud, edge, émulation IoT), K3s et KubeEdge compilés localement.
+      - Capteurs émulés avec Cooja / Contiki-NG sur un réseau IPv6 RPL.
+      - Connecteurs (mappers) MQTT et CoAP développés en Go à partir du mapper framework de KubeEdge.
+      - Mesure du temps de réponse (RTT) par les capteurs, exposée à Prometheus puis au Horizontal Pod Autoscaler via Prometheus Adapter.
+    results: Quand le RTT moyen passe d'environ 400 ms à plus de 5 s, le HPA augmente automatiquement l'application de 1 à 3 pods.
+    learnings: null
+    stack: [Kubernetes (K3s), KubeEdge, Go, MQTT, CoAP, Prometheus, Contiki-NG, Cooja, IPv6]
+    repo_url: null
+    featured: true
+
+  - slug: cinedb
+    title: CineDB, application web de catalogue de films
+    summary: Application full-stack conteneurisée, orchestrée sous Kubernetes et déployée en continu.
+    context: Projet de M1, Sorbonne Université, équipe de 3. Avril - mai 2026.
+    role: Responsable DevOps
+    details: |-
+      - API REST FastAPI avec authentification JWT et cache Redis, front React.
+      - Docker Compose (4 services avec healthchecks) puis Kubernetes / Minikube (ConfigMaps, Secrets, Ingress, HPA).
+      - Pipeline GitHub Actions : build, tests et déploiement sur Railway (API) et Vercel (front).
+    results: null
+    learnings: null
+    stack: [Python, FastAPI, React, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, Railway, Vercel]
+    repo_url: null
+    featured: true
+
   - slug: tekkilink
     title: "TekkiLink : plateforme de mise en relation professionnelle"
     summary: Application web permettant à des professionnels de se connecter, d'échanger et de collaborer.
@@ -161,7 +161,7 @@ projects:
     learnings: null
     stack: [React, Node.js, Express, MongoDB, Docker, JWT, WebSocket, GitLab CI/CD]
     repo_url: null
-    featured: false
+    featured: true
 
 skills:
   Réseaux & Télécoms: [TCP/IP, IPv6, OSPF, BGP, VLAN, VPN, SDN/NFV, 4G/5G, MQTT, CoAP]
