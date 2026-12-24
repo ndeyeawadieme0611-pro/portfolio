@@ -10,6 +10,7 @@ class OrmSchema(BaseModel):
 class ProfileSchema(OrmSchema):
     full_name: str
     headline: str
+    availability: str | None = None
     bio: str
     location: str | None = None
     email: str | None = None

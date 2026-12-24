@@ -2,6 +2,7 @@
 export interface Profile {
   full_name: string
   headline: string
+  availability?: string | null
   bio: string
   location: string | null
   email: string | null

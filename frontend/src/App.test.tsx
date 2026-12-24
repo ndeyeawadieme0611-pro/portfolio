@@ -103,6 +103,14 @@ describe('Présentation', () => {
     expect(screen.getByRole('button', { name: 'Télécharger mon CV' })).toBeDisabled()
   })
 
+  it('affiche la disponibilité renvoyée par l’API', async () => {
+    const profile = { ...cv.profile, availability: 'Disponible dès demain' }
+    vi.stubGlobal('fetch', apiUp({ ...cv, profile }))
+    renderApp()
+
+    expect(await screen.findByText('Disponible dès demain')).toBeVisible()
+  })
+
   it('affiche la version de l’API en ligne avec un seul appel à /health', async () => {
     const fetchMock = apiUp()
     vi.stubGlobal('fetch', fetchMock)
