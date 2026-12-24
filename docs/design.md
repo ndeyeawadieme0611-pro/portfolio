@@ -4,32 +4,35 @@ Référence visuelle pour le frontend (React + Tailwind). Claude Code suit ce do
 
 ## 1. Intention
 
-Un mélange **professionnel, tech et moderne**, sans excès :
-- **Professionnel** : beaucoup d'espace, typographie soignée, lecture facile pour un recruteur pressé.
-- **Tech** : quelques touches discrètes de terminal (petits libellés en police monospace, badges de déploiement), jamais un site « hacker » sombre.
-- **Moderne** : cartes arrondies, ombres légères, un seul dégradé très doux dans l'en-tête.
+Direction **« terminal doux »** : le site doit montrer au premier coup d'œil qu'il est fait par une ingénieure Cloud / DevOps, tout en restant lisible pour un recruteur.
+- **Tech assumé** : vocabulaire et objets du métier (commande `$ whoami`, console, statuts `Running`, version déployée en direct), police monospace visible.
+- **Vivant** : animations visibles dès l'arrivée (texte qui s'écrit, curseur, pastille qui pulse, console qui se remplit), sans gêner la lecture.
+- **Moderne et soigné** : grille de points en fond, cartes arrondies, beaucoup d'espace.
 
-**À éviter :** fond trop sombre, couleurs vives ou nombreuses, animations envahissantes, effets décoratifs sans rôle.
+**À éviter :** fond beige ou crème, page vide, noir pur, néon / effets « hacker », plus de deux couleurs d'accent.
 
 ## 2. Couleurs
 
-Base **beige / crème chaleureuse**, accent **violet doux**. Deux couleurs, pas plus.
+Accent **violet** sur une base **claire légèrement lavande** (thème clair) ou **sombre violet** (thème sombre). Le vert sert uniquement aux statuts (en ligne, `Running`).
 
 | Rôle | Clair | Sombre (doux, jamais noir pur) |
 |---|---|---|
-| Fond de page | `#FAF7F2` (crème) | `#1E1C24` (anthracite légèrement violet) |
+| Fond de page | `#F7F6FB` (blanc lavande) | `#1E1C24` (anthracite violet) |
 | Surface (cartes) | `#FFFFFF` | `#28252F` |
-| Surface secondaire | `#F1EBE1` (beige) | `#312D39` |
-| Bordure | `#E6DDD0` | `#3B3644` |
+| Surface secondaire | `#EFECF7` | `#312D39` |
+| Bordure | `#E2DDF0` | `#3B3644` |
+| Grille de points (fond) | `#DCD6F2` | `#3A3354` |
+| Console (toujours sombre) | `#1E1C24` | `#16141B` |
 | Texte principal | `#2A2730` | `#EDEAF2` |
 | Texte secondaire | `#6B6574` | `#A8A2B3` |
 | Accent (violet) | `#6E56CF` | `#A694F0` |
 | Accent doux (fond de pastilles) | `#EEE9FB` | `#3A3354` |
-| Succès (badges) | `#2F8F5B` | `#5CC08A` |
+| Succès (badges) | `#23744A` | `#5CC08A` |
 
 - Contraste minimum **WCAG AA** (4,5:1 pour le texte).
 - Les couleurs sont définies une seule fois comme **variables CSS / thème Tailwind** (`--color-bg`, `--color-accent`…), jamais en dur dans les composants.
-- Dégradé autorisé uniquement en fond de l'en-tête : crème → violet très pâle (`#FAF7F2` → `#EEE9FB`).
+- Pas de dégradé : le relief vient de la **grille de points** (motif CSS `radial-gradient`, 18 px) en fond de la section Présentation, qui se déplace très lentement.
+- La **console** garde un fond sombre dans les deux thèmes (comme un vrai terminal).
 
 ## 3. Thème clair / sombre
 
@@ -39,9 +42,11 @@ Base **beige / crème chaleureuse**, accent **violet doux**. Deux couleurs, pas 
 
 ## 4. Typographie
 
-- Une seule police auto-hébergée : **Inter** (variable), via `@fontsource-variable/inter`, `font-display: swap`.
-- Monospace : pile système (`ui-monospace, SFMono-Regular, Menlo, monospace`), sans téléchargement, réservée aux petits libellés tech (ex. `~/projets`, version déployée).
-- Échelle : titres 2,25 / 1,5 / 1,125 rem ; texte 1 rem ; interlignage 1,6.
+- Titres : **Space Grotesk** (`@fontsource-variable/space-grotesk`), moderne et « tech ».
+- Texte courant : **Inter** (`@fontsource-variable/inter`).
+- Monospace : **JetBrains Mono** (`@fontsource/jetbrains-mono`, graisse 400 seulement) pour la console, les commandes (`$ whoami`, `~/projets`), les titres de section préfixés (`## projets`) et la version déployée.
+- Toutes auto-hébergées, `font-display: swap`.
+- Échelle : nom 3 rem (2,25 sur mobile), titres 2 / 1,5 / 1,125 rem ; texte 1 rem ; interlignage 1,6.
 
 ## 5. Formes et espacements
 
@@ -58,16 +63,26 @@ Base **beige / crème chaleureuse**, accent **violet doux**. Deux couleurs, pas 
 
 ## 7. Animations
 
-- **Légères et utiles** : apparition douce des sections au défilement (opacité + translation de 12 px, 400 ms), survol des cartes.
+- **Dans la Présentation (dès l'arrivée)** :
+  - le titre (`headline`) **s'écrit lettre par lettre** après `$ whoami`, suivi d'un **curseur qui clignote** ;
+  - la **console** affiche `$ kubectl get projets` puis les projets phares apparaissent **ligne par ligne** (sauf `portfolio-devops`, qui est le site lui-même) avec le statut `Running` en vert ;
+  - la pastille **« API en ligne · `<version>` »** pulse doucement (lue sur `/health`) ;
+  - la grille de points dérive très lentement.
+- **Au défilement** : apparition des sections (opacité + translation de 16 px, 500 ms), apparition en cascade des cartes de projets et des pastilles de compétences.
+- **Survol** : les cartes se soulèvent légèrement avec une bordure violette ; les logos de technos reprennent leur couleur.
 - Implémentation **CSS + IntersectionObserver** (pas de bibliothèque d'animation lourde, pour préserver le score Lighthouse).
 - **Schémas d'architecture animés** : composants SVG React, avec des flux de données matérialisés par des traits pointillés qui défilent et de petits points qui circulent le long des flèches. Boucles de 2 à 4 s, couleurs du thème.
-- Tout est désactivé si `prefers-reduced-motion: reduce`.
+- Tout est désactivé si `prefers-reduced-motion: reduce` (le texte s'affiche alors directement en entier).
 
 ## 8. Contenu de la page d'accueil (dans l'ordre)
 
-1. **En-tête fixe** : nom, liens d'ancre (Projets, Parcours, Compétences, Contact), bouton de thème.
-2. **Présentation** : photo ronde (`public/photo.webp`, 400 px, moins de 100 Ko, `alt` explicite), nom, accroche (`headline`), bio, boutons LinkedIn, GitHub et « Télécharger mon CV » (désactivé tant que la phase 5b n'est pas faite).
-3. **Badges DevOps en direct** : badge du workflow CI GitHub Actions, et pastille « Déployé : `<version>` » lue sur `/health` de l'API (masquée si l'API ne répond pas encore).
+Chaque titre de section est précédé d'un petit libellé monospace violet (ex. `## projets`, `## parcours`).
+
+1. **En-tête fixe** : logo texte en monospace (`~/awa`), liens d'ancre (Projets, Parcours, Compétences, Contact), bouton de thème.
+2. **Présentation** (plein écran sur ordinateur), en deux colonnes :
+   - à gauche : `$ whoami`, nom en grand, titre qui s'écrit, courte bio, pastilles des technos principales (Kubernetes, Docker, AWS, Python, CI/CD), boutons « Voir mes projets » (plein violet), LinkedIn, GitHub, « Télécharger mon CV » (désactivé tant que la phase 5b n'est pas faite), pastille « API en ligne » ;
+   - à droite : photo ronde avec anneau violet (`public/photo.webp`, 400 px, moins de 100 Ko, `alt` explicite) et la **console** `kubectl get projets`. Tant que `photo.webp` n'existe pas (issue #31), afficher à sa place un cercle avec les initiales « NAD ». Sur mobile, tout passe en une colonne (photo, texte, console).
+3. **Badges DevOps en direct** : badge du workflow CI GitHub Actions et version déployée (masqués si l'API ne répond pas encore).
 4. **Projets phares** (`featured: true`) en grille de cartes : titre, résumé, logos de la stack, lien « Voir le projet ». Les autres projets en liste compacte en dessous.
 5. **Parcours** : frise verticale des expériences puis des formations.
 6. **Compétences** : une carte par catégorie, avec pastilles et logos.
