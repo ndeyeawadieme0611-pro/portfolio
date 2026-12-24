@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import type { Project } from '../api/types'
 import { RepoLink } from './RepoLink'
 import { RevealItem } from './RevealItem'
+import { Section } from './Section'
 import { StackPills } from './StackPills'
 
 const COLUMNS = 2
@@ -38,15 +39,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
   const others = projects.filter((project) => !project.featured)
 
   return (
-    <section
-      id="projets"
-      aria-labelledby="projets-titre"
-      className="mx-auto max-w-page scroll-mt-16 px-4 py-16"
-    >
-      <p className="font-mono text-accent">## projets</p>
-      <h2 id="projets-titre" className="mt-2 text-2xl font-semibold md:text-3xl">
-        Projets phares
-      </h2>
+    <Section id="projets" title="Projets phares">
       <ul aria-labelledby="projets-titre" className="mt-8 grid gap-6 md:grid-cols-2">
         {featured.map((project, index) => (
           <RevealItem key={project.slug} order={index % COLUMNS}>
@@ -82,6 +75,6 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
           </ul>
         </>
       )}
-    </section>
+    </Section>
   )
 }

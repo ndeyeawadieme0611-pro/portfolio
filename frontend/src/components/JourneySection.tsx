@@ -4,6 +4,7 @@ import { formatPeriod } from './dates'
 import { Description } from './Description'
 import { RevealItem } from './RevealItem'
 import { SCHOOL_LOGOS } from './schoolLogos'
+import { Section } from './Section'
 import { useWalker } from './useWalker'
 import { WalkingGirl } from './WalkingGirl'
 
@@ -68,15 +69,7 @@ export function JourneySection({ experiences, education }: JourneySectionProps) 
   const { timelineRef, walkerRef, step, walking } = useWalker()
 
   return (
-    <section
-      id="parcours"
-      aria-labelledby="parcours-titre"
-      className="mx-auto max-w-page scroll-mt-16 px-4 py-16"
-    >
-      <p className="font-mono text-accent">## parcours</p>
-      <h2 id="parcours-titre" className="mt-2 text-2xl font-semibold md:text-3xl">
-        Parcours
-      </h2>
+    <Section id="parcours" title="Parcours">
       {/* À gauche : la place du personnage, puis la ligne de la frise. À droite : les étapes. */}
       <div ref={timelineRef} className="relative mt-8 pl-16 md:pl-28">
         <div
@@ -121,6 +114,6 @@ export function JourneySection({ experiences, education }: JourneySectionProps) 
           ))}
         </ol>
       </div>
-    </section>
+    </Section>
   )
 }
