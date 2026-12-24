@@ -1,5 +1,6 @@
 import { useCv } from '../api/useCv'
 import { AvailabilityBadge } from '../components/AvailabilityBadge'
+import { BackToTop } from '../components/BackToTop'
 import { CertificationsSection } from '../components/CertificationsSection'
 import { HeroActions } from '../components/HeroActions'
 import { JourneySection } from '../components/JourneySection'
@@ -24,7 +25,10 @@ export function Home() {
     <>
       <title>{`${profile.full_name} | ${profile.headline}`}</title>
       <meta name="description" content={profile.headline} />
-      <section className="dot-grid lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center">
+      <section
+        id="presentation"
+        className="dot-grid lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center"
+      >
         {/* Mobile : photo, texte, console. Ordinateur : texte à gauche, photo et console à droite. */}
         <div className="mx-auto grid w-full max-w-page gap-10 px-4 py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-x-14">
           <div className="justify-self-center lg:col-start-2 lg:row-start-1 lg:self-end">
@@ -60,6 +64,7 @@ export function Home() {
       <JourneySection experiences={experiences} education={education} />
       <SkillsSection skills={skills} />
       <CertificationsSection certifications={certifications} />
+      <BackToTop after="presentation" />
     </>
   )
 }

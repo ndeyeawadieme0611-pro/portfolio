@@ -56,6 +56,13 @@
 }
 
 @layer base {
+  /* Ancres et « retour en haut » : défilement fluide, sauf si l'appareil limite les animations. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
