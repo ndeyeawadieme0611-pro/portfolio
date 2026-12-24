@@ -85,6 +85,8 @@ Chaque titre de section est précédé d'un petit libellé monospace violet (ex.
 3. **Badges DevOps en direct** : badge du workflow CI GitHub Actions et version déployée (masqués si l'API ne répond pas encore).
 4. **Projets phares** (`featured: true`) en grille de cartes : titre, résumé, logos de la stack, lien « Voir le projet ». Les autres projets en liste compacte en dessous.
 5. **Parcours** : frise verticale des expériences puis des formations.
+   - **Logos des écoles** à côté de chaque formation (Sorbonne Université, ESP Dakar), fichiers dans `frontend/public/logos/` (SVG ou WebP, moins de 30 Ko), associés à chaque école par une petite table de correspondance dans le frontend (comme les logos de technologies) ; texte alternatif = nom de l'école.
+   - **Petite fille qui marche** : un personnage original, simple et plat (illustration SVG maison, couleurs du thème, ordinateur portable sous le bras), avance le long de la frise **au rythme du défilement** et s'arrête à chaque étape, où l'étape s'illumine (point de la frise en violet). Animation des jambes en CSS pendant la marche, immobile à l'arrêt. Sur mobile, même principe en plus petit. Avec `prefers-reduced-motion`, le personnage reste immobile à la dernière étape.
 6. **Compétences** : une carte par catégorie, avec pastilles et logos.
 7. **Certifications**.
 8. **Contact** : formulaire (nom, email, message, champ honeypot caché), avec les états envoi / succès / erreur / « l'API se réveille, cela peut prendre une minute ».
