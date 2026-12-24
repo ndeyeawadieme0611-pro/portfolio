@@ -1,0 +1,181 @@
+# Source unique du contenu du portfolio (site, API et futur CV PDF).
+# Pour modifier le site : éditer ce fichier, puis ouvrir une PR.
+# Fichier PUBLIC : ni téléphone, ni âge, ni email (le formulaire de contact les remplace).
+
+profile:
+  full_name: Ndeye Awa Dieme
+  headline: Ingénieure Cloud / DevOps - Kubernetes & Infrastructure
+  bio: >-
+    Étudiante en Master 2 Réseaux, Cybersécurité, Cloud et Automatisation à Sorbonne Université,
+    je suis déjà ingénieure diplômée en Télécommunications et Réseaux de l'École Supérieure
+    Polytechnique de Dakar. J'allie ainsi une base solide en réseaux à une spécialisation Cloud
+    et DevOps, mise en pratique lors d'une première année d'alternance et de projets académiques
+    (Linux, conteneurisation, Kubernetes, automatisation).
+    Recherche : stage de fin d'études de 6 mois dès mars 2027 ou alternance de 12 mois.
+  location: Sevran (93), Île-de-France - mobile France entière
+  email: null
+  linkedin_url: https://linkedin.com/in/ndeye-awa-dieme-20baa523a
+  github_url: https://github.com/ndeyeawadieme0611-pro
+
+experiences:
+  - company: GatsMapping, Dakar
+    role: Ingénieure Système (alternance - diplôme d'ingénieur ESP)
+    start_date: 2024-10-01
+    end_date: 2025-07-31
+    description: |-
+      - Déploiement automatisé des applications via GitLab CI/CD (build, conteneurisation Docker, mise en production).
+      - Administration d'une infrastructure Linux multi-services (Nextcloud pour plus de 20 utilisateurs, ToIP Asterisk) et sauvegardes automatisées en Bash.
+      - Développement d'une application web intégrant un chatbot Python (API OpenAI, MongoDB).
+      Stack : AWS, Linux, Docker, GitLab CI/CD, Nginx, Python, Bash, MongoDB
+
+  - company: LITA / ESP Dakar
+    role: Stagiaire Administration Système et Réseau
+    start_date: 2024-03-01
+    end_date: 2024-05-31
+    description: |-
+      - Administration d'environnements Hyper-V : Windows Server, Active Directory, utilisateurs et politiques de sécurité.
+      - Supervision Nagios et diagnostic réseau avec Wireshark et GNS3.
+      Stack : Hyper-V, Windows Server, Active Directory, Nagios, Wireshark, GNS3
+
+education:
+  - school: Sorbonne Université, Paris
+    degree: Master Réseaux, Cybersécurité, Cloud et Automatisation (en cours, M2)
+    start_date: 2025-09-01
+    end_date: null
+  - school: École Supérieure Polytechnique, Dakar
+    degree: Diplôme d'Ingénieur en Télécommunications et Réseaux
+    start_date: 2022-09-01   # seule l'année est affichée
+    end_date: 2025-07-31
+  - school: École Supérieure Polytechnique, Dakar
+    degree: DUT Informatique - Télécommunications et Réseaux
+    start_date: 2020-09-01   # seule l'année est affichée
+    end_date: 2022-07-31
+
+projects:
+  - slug: portfolio-devops
+    title: Ce portfolio, une usine logicielle DevOps
+    summary: Site React et API FastAPI déployés automatiquement en production à chaque merge, avec vérification de la version en ligne.
+    context: Projet de l'UE Outils logiciels DevOps et CI/CD, M2 Sorbonne. Décembre 2026 - janvier 2027.
+    role: Projet individuel - conception, développement et chaîne CI/CD complète
+    details: |-
+      - Workflow GitHub Flow : issues, milestones, board Kanban, branche main protégée par des contrôles obligatoires.
+      - CI GitHub Actions : lint (ruff), tests (pytest), contenu du CV validé comme du code.
+      - Image Docker multi-stage non-root publiée sur GHCR, déployée sur Render.
+      - Base PostgreSQL versionnée avec Alembic, Docker Compose en local.
+    results: Chaque merge est testé, construit, déployé puis vérifié automatiquement (smoke test sur la version du commit).
+    learnings: Versionner l'infrastructure et la base comme le code, et toujours vérifier la cible avant une migration (post-mortem documenté).
+    stack: [Python, FastAPI, PostgreSQL, Alembic, React, Docker, GitHub Actions, GHCR, Render]
+    repo_url: https://github.com/ndeyeawadieme0611-pro/portfolio
+    featured: true
+
+  - slug: cloud-hybride-bancaire
+    title: Cloud hybride pour un groupe bancaire
+    summary: Cloud privé fournissant à la demande des machines virtuelles et des conteneurs à plusieurs clients.
+    context: Étude de cas, M2 Sorbonne, équipe de 4. Septembre - décembre 2026.
+    role: Responsable IaaS, CaaS et automatisation
+    details: |-
+      - Provisionnement automatisé de VM Linux et Windows sur Proxmox VE (OpenTofu, cloud-init, Cloudbase-Init, Ansible).
+      - Catalogue de services IaaS et CaaS (gabarits S, M, L, XL) issu de l'analyse de 2 471 VM existantes.
+      - Templates Ubuntu 24.04 et Windows Server 2022, configuration idempotente par rôles Ansible.
+      - Offre CaaS sur Kubernetes K3s : un namespace et des quotas de ressources par client.
+      - Sécurité : secrets chiffrés (Ansible Vault), jeton API à moindre privilège, accès par bastion SSH.
+    results: Délai de livraison d'une VM réduit de 2 à 3 semaines à 7 minutes (Linux) et 12 minutes (Windows).
+    learnings: null
+    stack: [Proxmox VE, OpenTofu, Ansible, cloud-init, Kubernetes (K3s), Prometheus, Grafana, GitLab CI]
+    repo_url: null
+    featured: true
+
+  - slug: kubeedge-iot
+    title: Architecture Cloud/Edge pour l'IoT avec KubeEdge
+    summary: Pilotage depuis le cloud de capteurs IoT émulés, avec ajustement automatique des ressources selon la latence.
+    context: Projet de M1, Sorbonne Université, équipe de 4. Février - mai 2026.
+    role: Développement du mapper CoAP et mise en place du HPA
+    details: |-
+      - Cluster Kubernetes (K3s) et KubeEdge sur 3 machines virtuelles (cloud, edge, émulation IoT), K3s et KubeEdge compilés localement.
+      - Capteurs émulés avec Cooja / Contiki-NG sur un réseau IPv6 RPL.
+      - Connecteurs (mappers) MQTT et CoAP développés en Go à partir du mapper framework de KubeEdge.
+      - Mesure du temps de réponse (RTT) par les capteurs, exposée à Prometheus puis au Horizontal Pod Autoscaler via Prometheus Adapter.
+    results: Quand le RTT moyen passe d'environ 400 ms à plus de 5 s, le HPA augmente automatiquement l'application de 1 à 3 pods.
+    learnings: null
+    stack: [Kubernetes (K3s), KubeEdge, Go, MQTT, CoAP, Prometheus, Contiki-NG, Cooja, IPv6]
+    repo_url: null
+    featured: true
+
+  - slug: cinedb
+    title: CineDB, application web de catalogue de films
+    summary: Application full-stack conteneurisée, orchestrée sous Kubernetes et déployée en continu.
+    context: Projet de M1, Sorbonne Université, équipe de 3. Avril - mai 2026.
+    role: Responsable DevOps
+    details: |-
+      - API REST FastAPI avec authentification JWT et cache Redis, front React.
+      - Docker Compose (4 services avec healthchecks) puis Kubernetes / Minikube (ConfigMaps, Secrets, Ingress, HPA).
+      - Pipeline GitHub Actions : build, tests et déploiement sur Railway (API) et Vercel (front).
+    results: null
+    learnings: null
+    stack: [Python, FastAPI, React, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, Railway, Vercel]
+    repo_url: null
+    featured: true
+
+  - slug: moteur-recherche-bibliotheque
+    title: Marquepage, moteur de recherche d'une bibliothèque
+    summary: Recherche par mot-clé et par expression régulière dans 1 678 livres du Projet Gutenberg, avec classement PageRank et suggestions.
+    context: Projet DAAR, M2 Sorbonne, binôme. Novembre 2026.
+    role: Co-conception et réalisation (binôme)
+    details: |-
+      - Index inversé dans PostgreSQL (près de 11 millions de lignes) interrogé par une API FastAPI, interface Vue.js.
+      - Graphe de similarité (distance de Jaccard pondérée par TF-IDF) et centralité PageRank pour classer et suggérer des livres.
+      - Déploiement sur AWS EC2 avec Docker Compose (PostgreSQL, API, Nginx), seul le port 80 exposé.
+      - CI/CD GitHub Actions : tests, construction des images, puis déploiement par SSH et vérification de l'API.
+    results: Recherche par mot-clé en moins de 10 ms sur toute la bibliothèque, contre environ 10 s pour une lecture des textes sur 200 livres.
+    learnings: La qualité des données compte autant que les algorithmes (dédoublonnage, choix du seuil du graphe).
+    stack: [Python, FastAPI, PostgreSQL, Vue.js, Nginx, Docker Compose, AWS EC2, GitHub Actions]
+    repo_url: null
+    featured: false
+
+  - slug: clone-egrep
+    title: Clone de egrep à base d'automates
+    summary: Recherche par expression régulière dans un fichier texte, conforme à grep -E sur le sous-ensemble supporté.
+    context: Projet DAAR, M2 Sorbonne, binôme. Octobre 2026.
+    role: Co-conception et réalisation (binôme)
+    details: |-
+      - Chaîne complète : arbre syntaxique, automate non déterministe (Thompson), déterminisation, minimisation (Moore).
+      - Algorithme KMP pour les motifs sans opérateur.
+      - 28 tests unitaires pytest et test de conformité comparé à grep -E.
+    results: 22 comparaisons sur 22 identiques à grep -E ; KMP 2,6 fois plus rapide que l'automate sur un mot simple.
+    learnings: Un test qui compare le programme complet à une référence trouve des bugs que les tests unitaires ne voient pas.
+    stack: [Python, pytest]
+    repo_url: https://github.com/maissa-saad/DAAR_PROJET_01
+    featured: false
+
+  - slug: tekkilink
+    title: "TekkiLink : plateforme de mise en relation professionnelle"
+    summary: Application web permettant à des professionnels de se connecter, d'échanger et de collaborer.
+    context: Projet de fin de cycle ingénieur, École Supérieure Polytechnique de Dakar. Octobre 2024 - juin 2025.
+    role: Projet individuel - conception, développement, sécurité et déploiement CI/CD
+    details: |-
+      - Application full-stack React, Node.js / Express et MongoDB, conteneurisée avec Docker.
+      - Authentification JWT et double authentification par code à usage unique (OTP).
+      - Messagerie en temps réel avec WebSocket.
+      - Tests et déploiement automatiques avec GitLab CI/CD.
+    results: null
+    learnings: null
+    stack: [React, Node.js, Express, MongoDB, Docker, JWT, WebSocket, GitLab CI/CD]
+    repo_url: null
+    featured: false
+
+skills:
+  Réseaux & Télécoms: [TCP/IP, IPv6, OSPF, BGP, VLAN, VPN, SDN/NFV, 4G/5G, MQTT, CoAP]
+  Cloud & Conteneurs: [Kubernetes (K3s), KubeEdge, Docker, Proxmox VE, OpenStack, AWS]
+  Automatisation & CI/CD: [Ansible, OpenTofu/Terraform, GitLab CI/CD, GitHub Actions, Bash]
+  Développement: [Python, FastAPI, JavaScript, React, Java (POO), Go, PostgreSQL]
+  Systèmes & Supervision: [Linux, Windows Server, Prometheus, Grafana, Nagios]
+  Soft skills: [Travail en équipe, Autonomie, Rigueur, Curiosité, Adaptabilité]
+  Langues: [Wolof (langue maternelle), Français (C1), Anglais (B2)]
+
+certifications:
+  - name: Networking Essentials
+    issuer: Cisco
+    obtained_on: 2022-01-01   # seule l'année est affichée
+  - name: Gestion du Spectre
+    issuer: UIT (ITU)
+    obtained_on: 2024-01-01   # seule l'année est affichée
