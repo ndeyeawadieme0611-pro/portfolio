@@ -1,0 +1,7 @@
+# Remplace le .dockerignore de la racine (qui exclut frontend/) pour cette image seulement.
+*
+!data/cv.yaml
+!frontend/
+frontend/node_modules/
+frontend/dist/
+frontend/src/data/cv.json

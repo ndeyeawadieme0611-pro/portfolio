@@ -29,5 +29,19 @@ services:
       db:
         condition: service_healthy
 
+  # Pas de depends_on : la page doit s'afficher même si l'API est éteinte.
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: dev
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./frontend/src:/repo/frontend/src
+      - ./data:/repo/data:ro
+
 volumes:
   pgdata:

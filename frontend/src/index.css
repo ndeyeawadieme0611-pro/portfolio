@@ -1,0 +1,122 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/jetbrains-mono/400.css';
+@import 'tailwindcss';
+
+/* Couleurs de docs/design.md : seul endroit où elles sont définies.
+   Tailwind crée les classes correspondantes (bg-surface, text-muted, border-border…). */
+@theme static {
+  --color-*: initial; /* retire la palette Tailwind : seules nos couleurs existent */
+  --color-bg: #f7f6fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #efecf7;
+  --color-border: #e2ddf0;
+  --color-grid: #dcd6f2;
+  --color-console: #1e1c24;
+  --color-text: #2a2730;
+  --color-muted: #6b6574;
+  --color-accent: #6e56cf;
+  --color-accent-soft: #eee9fb;
+  --color-success: #23744a;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --container-page: 1100px;
+
+  --animate-blink: blink 1s step-end infinite;
+  --animate-line-in: line-in 300ms ease-out both;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Thème sombre : mêmes noms de variables, autres valeurs. Les composants n'ont rien à changer.
+   La console (.console) reste sombre dans les deux thèmes : elle prend toujours ces valeurs. */
+[data-theme='dark'],
+.console {
+  color-scheme: dark;
+  --color-bg: #1e1c24;
+  --color-surface: #28252f;
+  --color-surface-2: #312d39;
+  --color-border: #3b3644;
+  --color-grid: #3a3354;
+  --color-text: #edeaf2;
+  --color-muted: #a8a2b3;
+  --color-accent: #a694f0;
+  --color-accent-soft: #3a3354;
+  --color-success: #5cc08a;
+}
+
+/* Fond de la console : un peu plus foncé quand la page est elle-même sombre. */
+:root[data-theme='dark'] {
+  --color-console: #16141b;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Grille de points de la Présentation. Le calque dépasse de 18 px (un motif) et glisse
+   d'exactement 18 px : la boucle est invisible. On anime transform, peu coûteux pour le navigateur. */
+@layer components {
+  .dot-grid {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .dot-grid::before {
+    content: '';
+    position: absolute;
+    inset: -18px;
+    z-index: -1;
+    background-image: radial-gradient(var(--color-grid) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    animation: grid-drift 12s linear infinite;
+  }
+}
+
+@keyframes grid-drift {
+  to {
+    transform: translate(18px, 18px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Mouvement réduit demandé par l'appareil : tout s'affiche directement, sans animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
