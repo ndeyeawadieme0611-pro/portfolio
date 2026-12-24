@@ -91,3 +91,10 @@ jobs:
           done
           echo "❌ La version $EXPECTED n'est pas en ligne après 10 minutes"
           exit 1
+
+      - name: Smoke test base de données (contenu servi depuis Neon)
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          curl -fsS "$API_URL/api/cv" | grep -q '"full_name"'
+          echo "✅ /api/cv répond avec le contenu du CV"
