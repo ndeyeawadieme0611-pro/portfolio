@@ -7,10 +7,11 @@ interface RevealProps {
   /** Rang dans la cascade : chaque rang apparaît 100 ms après le précédent. */
   order?: number
   className?: string
+  'data-step'?: number
 }
 
 /** Élément de liste qui apparaît en fondu quand il entre dans l'écran (styles .reveal, index.css). */
-export function RevealItem({ children, order = 0, className = '' }: RevealProps) {
+export function RevealItem({ children, order = 0, className = '', ...data }: RevealProps) {
   const ref = useRef<HTMLLIElement>(null)
   const [visible, setVisible] = useState(false)
 
@@ -28,6 +29,7 @@ export function RevealItem({ children, order = 0, className = '' }: RevealProps)
   return (
     <li
       ref={ref}
+      {...data}
       data-visible={visible}
       className={`reveal ${className}`}
       style={{ transitionDelay: `${order * CASCADE_MS}ms` }}

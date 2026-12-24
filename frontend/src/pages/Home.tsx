@@ -1,6 +1,7 @@
 import { useCv } from '../api/useCv'
 import { AvailabilityBadge } from '../components/AvailabilityBadge'
 import { HeroActions } from '../components/HeroActions'
+import { JourneySection } from '../components/JourneySection'
 import { ProfilePhoto } from '../components/ProfilePhoto'
 import { ProjectsConsole } from '../components/ProjectsConsole'
 import { ProjectsSection } from '../components/ProjectsSection'
@@ -14,7 +15,7 @@ const PHOTO = __HAS_PHOTO__ ? '/photo.webp' : null
 
 // Les autres sections de la page arrivent avec les issues suivantes.
 export function Home() {
-  const { profile, projects } = useCv()
+  const { profile, projects, experiences, education } = useCv()
   const consoleProjects = projects.filter(({ featured, slug }) => featured && slug !== THIS_SITE)
 
   return (
@@ -54,6 +55,7 @@ export function Home() {
         </div>
       </section>
       <ProjectsSection projects={projects} />
+      <JourneySection experiences={experiences} education={education} />
     </>
   )
 }

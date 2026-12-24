@@ -11,7 +11,14 @@ beforeEach(() => {
     addEventListener: () => {},
     removeEventListener: () => {},
   }))
-  // jsdom ne fournit pas non plus IntersectionObserver : par défaut, rien n'entre dans l'écran.
+  // jsdom ne fournit pas non plus ces observateurs : par défaut, rien n'entre dans l'écran.
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  )
   vi.stubGlobal(
     'IntersectionObserver',
     class {
