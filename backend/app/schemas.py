@@ -1,6 +1,6 @@
 from datetime import date
 
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
 class OrmSchema(BaseModel):
@@ -70,3 +70,14 @@ class CvSchema(BaseModel):
     projects: list[ProjectSchema] = []
     skills: dict[str, list[str]] = {}
     certifications: list[CertificationSchema] = []
+
+
+class ContactIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    email: EmailStr
+    message: str = Field(min_length=10, max_length=2000)
+    website: str = ""  # honeypot : champ caché, doit rester vide
+
+
+class ContactAck(BaseModel):
+    status: str
