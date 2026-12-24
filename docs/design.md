@@ -66,7 +66,6 @@ Accent **violet** sur une base **claire légèrement lavande** (thème clair) ou
 - **Dans la Présentation (dès l'arrivée)** :
   - le titre (`headline`) **s'écrit lettre par lettre** après `$ whoami`, suivi d'un **curseur qui clignote** ;
   - la **console** affiche `$ kubectl get projets` puis les projets phares apparaissent **ligne par ligne** (sauf `portfolio-devops`, qui est le site lui-même) avec le statut `Running` en vert ;
-  - la pastille **« API en ligne · `<version>` »** pulse doucement (lue sur `/health`) ;
   - la grille de points dérive très lentement.
 - **Au défilement** : apparition des sections (opacité + translation de 16 px, 500 ms), apparition en cascade des cartes de projets et des pastilles de compétences.
 - **Survol** : les cartes se soulèvent légèrement avec une bordure violette ; les logos de technos reprennent leur couleur.
@@ -80,7 +79,7 @@ Chaque titre de section est précédé d'un petit libellé monospace violet (ex.
 
 1. **En-tête fixe** : logo texte en monospace (`~/awa`), liens d'ancre (Projets, Parcours, Compétences, Contact), bouton de thème.
 2. **Présentation** (plein écran sur ordinateur), en deux colonnes :
-   - à gauche : `$ whoami`, nom en grand, titre qui s'écrit, courte bio, pastilles des technos principales (Kubernetes, Docker, AWS, Python, CI/CD), boutons « Voir mes projets » (plein violet), LinkedIn, GitHub, « Télécharger mon CV » (désactivé tant que la phase 5b n'est pas faite), pastille « API en ligne » ;
+   - à gauche : `$ whoami`, nom en grand, titre qui s'écrit, courte bio, pastilles des technos principales (Kubernetes, Docker, AWS, Python, CI/CD), boutons « Voir mes projets » (plein violet), LinkedIn, GitHub, « Télécharger mon CV » (désactivé tant que la phase 5b n'est pas faite) ;
    - à droite : photo ronde avec anneau violet (`public/photo.webp`, 400 px, moins de 100 Ko, `alt` explicite) et la **console** `kubectl get projets`. Tant que `photo.webp` n'existe pas (issue #31), afficher à sa place un cercle avec les initiales « NAD ». Sur mobile, tout passe en une colonne (photo, texte, console).
 3. **Badges DevOps en direct** : badge du workflow CI GitHub Actions et version déployée (masqués si l'API ne répond pas encore).
 4. **Projets phares** (`featured: true`) en grille de cartes : titre, résumé, logos de la stack, lien « Voir le projet ». Les autres projets en liste compacte en dessous.
@@ -90,7 +89,7 @@ Chaque titre de section est précédé d'un petit libellé monospace violet (ex.
 6. **Compétences** : une carte par catégorie, avec pastilles et logos.
 7. **Certifications**.
 8. **Contact** : formulaire (nom, email, message, champ honeypot caché), avec les états envoi / succès / erreur / « l'API se réveille, cela peut prendre une minute ».
-9. **Pied de page** : « Ce site est déployé automatiquement », version, lien vers le code source.
+9. **Pied de page** : « Ce site est déployé automatiquement », badge du workflow CI GitHub Actions, point vert avec la version déployée (lue sur `/health`, masquée si l'API ne répond pas), lien vers le code source.
 
 ## 9. Page d'un projet (`/projects/:slug`)
 
