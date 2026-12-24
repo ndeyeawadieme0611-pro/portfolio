@@ -8,6 +8,7 @@ authors = [
 requires-python = ">=3.14"
 dependencies = [
     "alembic>=1.20.1",
+    "email-validator>=2.4.0",
     "fastapi>=0.168.3",
     "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
