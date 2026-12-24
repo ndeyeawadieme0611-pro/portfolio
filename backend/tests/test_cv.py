@@ -39,3 +39,8 @@ def test_seed_is_idempotent(seeded):
     seed(seeded, load_cv())
     count = seeded.scalar(select(func.count()).select_from(models.Project))
     assert count == len(load_cv().projects)
+
+
+def test_cv_exposes_availability(client, seeded):
+    body = client.get("/api/cv").json()
+    assert body["profile"]["availability"] == load_cv().profile.availability

@@ -12,6 +12,7 @@ class Profile(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     full_name: Mapped[str] = mapped_column(String(120))
     headline: Mapped[str] = mapped_column(String(200))
+    availability: Mapped[str | None] = mapped_column(String(200))
     bio: Mapped[str] = mapped_column(Text)
     location: Mapped[str | None] = mapped_column(String(120))
     email: Mapped[str | None] = mapped_column(String(200))
