@@ -1,14 +1,12 @@
 import { Pill, TechPill } from './Pill'
 
-const MAX_PILLS = 6
-
-/** Stack en pastilles : 6 au maximum, puis « +N ». */
-export function StackPills({ stack }: { stack: string[] }) {
-  const hidden = stack.slice(MAX_PILLS)
+/** Stack en pastilles : `max` au maximum, puis « +N ». */
+export function StackPills({ stack, max = 6 }: { stack: string[]; max?: number }) {
+  const hidden = stack.slice(max)
 
   return (
     <ul aria-label="Technologies" className="flex flex-wrap gap-2">
-      {stack.slice(0, MAX_PILLS).map((tech) => (
+      {stack.slice(0, max).map((tech) => (
         <li key={tech}>
           <TechPill name={tech} />
         </li>
