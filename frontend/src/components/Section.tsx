@@ -15,7 +15,7 @@ export function Section({ id, title, label = id, children }: SectionProps) {
     <section
       id={id}
       aria-labelledby={`${id}-titre`}
-      className="mx-auto max-w-page scroll-mt-16 px-4 py-16"
+      className="mx-auto max-w-page scroll-mt-16 px-4 py-8"
     >
       {/* Décoratif : le titre dit la même chose. */}
       <p aria-hidden="true" className="font-mono text-accent">
