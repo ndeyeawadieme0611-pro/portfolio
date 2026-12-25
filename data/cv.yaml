@@ -66,6 +66,7 @@ projects:
     learnings: Versionner l'infrastructure et la base comme le code, et toujours vérifier la cible avant une migration (post-mortem documenté).
     stack: [Python, FastAPI, PostgreSQL, Alembic, React, Docker, GitHub Actions, GHCR, Render]
     repo_url: https://github.com/ndeyeawadieme0611-pro/portfolio
+    diagram: portfolio
     featured: false
 
   - slug: cloud-hybride-bancaire
@@ -83,6 +84,7 @@ projects:
     learnings: null
     stack: [Proxmox VE, OpenTofu, Ansible, cloud-init, Kubernetes (K3s), Prometheus, Grafana, GitLab CI]
     repo_url: https://gitlab.com/bits-cloud/RCN-Cloud-Platform
+    diagram: cloud-hybride
     featured: true
 
   - slug: moteur-recherche-bibliotheque
@@ -130,6 +132,7 @@ projects:
     learnings: null
     stack: [Kubernetes (K3s), KubeEdge, Go, MQTT, CoAP, Prometheus, Contiki-NG, Cooja, IPv6]
     repo_url: null
+    diagram: kubeedge
     featured: true
 
   - slug: cinedb
@@ -145,6 +148,7 @@ projects:
     learnings: null
     stack: [Python, FastAPI, React, PostgreSQL, Redis, Docker, Kubernetes, GitHub Actions, Railway, Vercel]
     repo_url: https://github.com/ndeyeawadieme0611-pro/film-catalog
+    diagram: cinedb
     featured: true
 
   - slug: tekkilink
@@ -161,6 +165,7 @@ projects:
     learnings: null
     stack: [React, Node.js, Express, MongoDB, Docker, JWT, WebSocket, GitLab CI/CD]
     repo_url: https://github.com/Ousmaneracinely/projetalumniesp
+    diagram: tekkilink
     featured: true
 
 skills:
