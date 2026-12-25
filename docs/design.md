@@ -95,7 +95,28 @@ Chaque titre de section est précédé d'un petit libellé monospace violet (ex.
 
 Titre, contexte, rôle, puis **schéma d'architecture animé** (si `diagram` est renseigné : nom du composant schéma), détails en liste, **résultat mis en avant** dans un encadré accent doux, apprentissages, stack avec logos, liens dépôt et démo.
 
-Schémas à réaliser en priorité : `portfolio` (Git → CI → GHCR → Render → Neon), `kubeedge` (capteurs Cooja → mappers MQTT/CoAP → EdgeCore → CloudCore → Prometheus → HPA), `cloud-hybride` (portail → GitLab CI → OpenTofu/Ansible → Proxmox → VM et K3s).
+**Règles communes à tous les schémas**
+- Chaque boîte a une icône : le logo `react-icons` quand il existe et est fiable, sinon une icône `lucide-react` (nuage, serveur, puce, capteur, antenne, base de données, utilisateur). Aucune icône approximative.
+- Chaque zone (cadre) a une icône dans son titre. Un cadre gris en pointillés signale un encart secondaire.
+- Une flèche à deux pointes, avec un point animé dans chaque sens, montre un échange bidirectionnel.
+- Animations en CSS, désactivées avec `prefers-reduced-motion`.
+- Lecture de gauche à droite sur ordinateur, de haut en bas sur petit écran.
+
+**Schémas**
+1. `portfolio` : Git → GitHub Actions (CI) → GHCR → Render → Neon.
+2. `cloud-hybride` : une « usine logicielle » sur un tapis roulant, de gauche à droite.
+   - **Entrée** : le client fait sa demande sur un portail web.
+   - **La machine** (mise en avant : plus grande, bordure accent) : runner GitLab sur une VM Proxmox, avec 4 postes alignés sur le tapis, validate → plan → apply → configure (OpenTofu pour validate/plan/apply, Ansible pour configure). Un « colis » (la demande) avance de poste en poste, et chaque poste s'allume à son passage.
+   - **L'atelier** : Proxmox VE, où apparaissent la VM du client et son espace sur le cluster K3s (namespace isolé, Traefik).
+   - **Sortie** : livraison au client, badge « en 7 minutes au lieu de 2-3 semaines ».
+   - **Salle de contrôle** (au-dessus du tapis) : l'admin supervise avec Prometheus et Grafana, lignes en pointillés vers la VM et le cluster.
+3. `kubeedge` : trois colonnes de gauche à droite, une VM par colonne (étiquette « VM »), empilées de haut en bas dans le même ordre sur petit écran :
+   - **Objets IoT simulés** (Cooja / Contiki-NG) : capteurs MQTT en haut, capteurs CoAP en bas ;
+   - **Edge** : Mosquitto → mapper MQTT, mapper CoAP, puis EdgeCore ; pods (1 à 3) en bas ;
+   - **Cloud** : CloudCore (reçoit le WebSocket), K3s, Prometheus → HPA.
+   - Le WebSocket EdgeCore ↔ CloudCore traverse la frontière Edge/Cloud (pulsation dans les deux sens). La boucle HPA → pods revient vers la gauche par le bas, en pointillés fins. Cycle de 8 s : la latence monte, des pods apparaissent en fondu sur l'edge, puis disparaissent quand elle redescend.
+4. `tekkilink` : GitLab CI/CD (tests, build des images Docker) → hôte Docker Compose avec trois conteneurs, React ↔ Node.js / Express (JWT + OTP, WebSocket) ↔ MongoDB. L'utilisateur parle au front en HTTP et à l'API en WebSocket (flux bidirectionnel).
+5. `cinedb` : GitHub Actions → Vercel (front React) et Railway (API FastAPI) ; l'API lit PostgreSQL et met en cache dans Redis. Encart « Kubernetes (Minikube) » : Ingress → front et API, HPA sur l'API.
 
 ## 10. Accessibilité et performance
 
