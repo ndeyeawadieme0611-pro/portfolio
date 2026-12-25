@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { ProfilePhoto } from './ProfilePhoto'
 
@@ -15,4 +15,11 @@ it('affiche la photo avec un texte alternatif quand elle existe', () => {
     '/photo.webp',
   )
   expect(screen.queryByText('NAD')).not.toBeInTheDocument()
+})
+
+it('affiche les initiales si le chargement de la photo échoue', () => {
+  render(<ProfilePhoto name="Ndeye Awa Dieme" src="/photo.webp" />)
+  fireEvent.error(screen.getByRole('img'))
+  expect(screen.getByText('NAD')).toBeVisible()
+  expect(screen.queryByRole('img')).not.toBeInTheDocument()
 })

@@ -57,6 +57,14 @@ export interface Cv {
   certifications: Certification[]
 }
 
+/** Corps de POST /api/contact (ContactIn). `website` est le champ piège : vide pour un humain. */
+export interface ContactMessage {
+  name: string
+  email: string
+  message: string
+  website: string
+}
+
 /** Réponse de GET /health (backend/app/routers/health.py). */
 export interface Health {
   status: string

@@ -18,6 +18,7 @@
   --color-accent: #6e56cf;
   --color-accent-soft: #eee9fb;
   --color-success: #23744a;
+  --color-logo: #ffffff; /* fond des logos d'écoles, blanc dans les deux thèmes */
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
@@ -55,6 +56,13 @@
 }
 
 @layer base {
+  /* Ancres et « retour en haut » : défilement fluide, sauf si l'appareil limite les animations. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
@@ -90,6 +98,248 @@
     background-image: radial-gradient(var(--color-grid) 1.5px, transparent 1.5px);
     background-size: 18px 18px;
     animation: grid-drift 12s linear infinite;
+  }
+}
+
+/* Apparition au défilement (RevealItem). Sans « mouvement réduit » seulement : sinon, rien n'est
+   jamais caché et le contenu s'affiche directement. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+  }
+
+  .reveal[data-visible='false'] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Personnage du parcours : les jambes pivotent à la hanche, seulement pendant la marche. */
+@layer components {
+  .walking-girl-leg-front,
+  .walking-girl-leg-back {
+    transform-origin: 32px 64px;
+  }
+
+  .walking-girl[data-walking='true'] {
+    .walking-girl-leg-front {
+      animation: leg-swing 300ms ease-in-out infinite alternate;
+    }
+
+    .walking-girl-leg-back {
+      animation: leg-swing 300ms ease-in-out infinite alternate-reverse;
+    }
+
+    .walking-girl-body {
+      animation: body-bob 150ms ease-in-out infinite alternate;
+    }
+  }
+}
+
+/* Schémas d'architecture : les pointillés défilent et un point circule le long de chaque flèche. */
+@layer components {
+  .flow-line {
+    stroke-dasharray: 5 5;
+    animation: flow 2s linear infinite;
+  }
+
+  .flow-dot {
+    opacity: 0; /* visible seulement pendant l'animation */
+    animation: flow-dot 2s linear infinite;
+  }
+
+  /* Échange dans les deux sens : un point par sens, et une ligne qui pulse sans défiler. */
+  .flow-both {
+    animation: flow-pulse 1s ease-in-out infinite alternate;
+  }
+
+  /* Boucle de retour : points fins et espacés (motif de 8, 40 = 5 motifs : boucle invisible). */
+  .flow-feedback {
+    stroke-dasharray: 2 6;
+    stroke-linecap: round;
+  }
+
+  .flow-back {
+    animation-direction: reverse;
+  }
+
+  /* Autoscaling, cycle de 8 s : la latence monte, le HPA ajoute deux pods, puis tout redescend.
+     Sans animation : latence normale, et pods supplémentaires en transparence. */
+  .off-peak {
+    animation: off-peak 8s linear infinite;
+  }
+
+  .on-peak {
+    opacity: 0;
+    animation: on-peak 8s linear infinite;
+  }
+
+  .extra-pod {
+    opacity: 0.25;
+    animation: extra-pod 8s ease-in-out infinite backwards;
+  }
+
+  .extra-pod + .extra-pod {
+    animation-delay: 500ms;
+  }
+}
+
+/* Usine logicielle (cloud-hybride), cycle de 10 s : le colis s'arrête 1 s devant chacun des 4 postes
+   et l'allume, puis la VM et l'espace K3s apparaissent, et la livraison s'allume.
+   Sans animation : colis au premier poste, tout le reste visible. */
+@layer components {
+  .parcel {
+    animation: parcel 10s ease-in-out infinite;
+  }
+
+  .factory-light {
+    opacity: 0;
+    animation: factory-light 10s linear infinite backwards;
+  }
+
+  .factory-output {
+    animation: factory-output 10s ease-in-out infinite;
+  }
+}
+
+@keyframes parcel {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--pitch) * -0.5));
+  }
+  3% {
+    opacity: 1;
+  }
+  8%,
+  18% {
+    transform: translateX(0);
+  }
+  24%,
+  34% {
+    transform: translateX(var(--pitch));
+  }
+  40%,
+  50% {
+    transform: translateX(calc(var(--pitch) * 2));
+  }
+  56%,
+  66% {
+    transform: translateX(calc(var(--pitch) * 3));
+  }
+  69% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translateX(calc(var(--pitch) * 3.5));
+  }
+}
+
+@keyframes factory-light {
+  0%,
+  6%,
+  21%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  18% {
+    opacity: 1;
+  }
+}
+
+@keyframes factory-output {
+  0%,
+  44% {
+    opacity: 1;
+  }
+  52%,
+  72% {
+    opacity: 0.2;
+  }
+  79%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes flow {
+  from {
+    stroke-dashoffset: 40;
+  }
+}
+
+@keyframes flow-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@keyframes off-peak {
+  0%,
+  25%,
+  80%,
+  100% {
+    opacity: 1;
+  }
+  30%,
+  75% {
+    opacity: 0;
+  }
+}
+
+@keyframes on-peak {
+  0%,
+  25%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  75% {
+    opacity: 1;
+  }
+}
+
+@keyframes extra-pod {
+  0%,
+  35%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  45%,
+  82% {
+    opacity: 1;
+  }
+}
+
+@keyframes flow-dot {
+  from {
+    opacity: 1;
+    offset-distance: 0%;
+  }
+  to {
+    opacity: 1;
+    offset-distance: 100%;
+  }
+}
+
+@keyframes leg-swing {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes body-bob {
+  to {
+    transform: translateY(-2px);
   }
 }
 

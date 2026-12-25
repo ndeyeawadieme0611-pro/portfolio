@@ -66,7 +66,6 @@ Accent **violet** sur une base **claire légèrement lavande** (thème clair) ou
 - **Dans la Présentation (dès l'arrivée)** :
   - le titre (`headline`) **s'écrit lettre par lettre** après `$ whoami`, suivi d'un **curseur qui clignote** ;
   - la **console** affiche `$ kubectl get projets` puis les projets phares apparaissent **ligne par ligne** (sauf `portfolio-devops`, qui est le site lui-même) avec le statut `Running` en vert ;
-  - la pastille **« API en ligne · `<version>` »** pulse doucement (lue sur `/health`) ;
   - la grille de points dérive très lentement.
 - **Au défilement** : apparition des sections (opacité + translation de 16 px, 500 ms), apparition en cascade des cartes de projets et des pastilles de compétences.
 - **Survol** : les cartes se soulèvent légèrement avec une bordure violette ; les logos de technos reprennent leur couleur.
@@ -80,21 +79,44 @@ Chaque titre de section est précédé d'un petit libellé monospace violet (ex.
 
 1. **En-tête fixe** : logo texte en monospace (`~/awa`), liens d'ancre (Projets, Parcours, Compétences, Contact), bouton de thème.
 2. **Présentation** (plein écran sur ordinateur), en deux colonnes :
-   - à gauche : `$ whoami`, nom en grand, titre qui s'écrit, courte bio, pastilles des technos principales (Kubernetes, Docker, AWS, Python, CI/CD), boutons « Voir mes projets » (plein violet), LinkedIn, GitHub, « Télécharger mon CV » (désactivé tant que la phase 5b n'est pas faite), pastille « API en ligne » ;
+   - à gauche : `$ whoami`, nom en grand, titre qui s'écrit, courte bio, pastilles des technos principales (Kubernetes, Docker, AWS, Python, CI/CD), boutons « Voir mes projets » (plein violet), LinkedIn, GitHub, « Télécharger mon CV » (désactivé tant que la phase 5b n'est pas faite) ;
    - à droite : photo ronde avec anneau violet (`public/photo.webp`, 400 px, moins de 100 Ko, `alt` explicite) et la **console** `kubectl get projets`. Tant que `photo.webp` n'existe pas (issue #31), afficher à sa place un cercle avec les initiales « NAD ». Sur mobile, tout passe en une colonne (photo, texte, console).
 3. **Badges DevOps en direct** : badge du workflow CI GitHub Actions et version déployée (masqués si l'API ne répond pas encore).
 4. **Projets phares** (`featured: true`) en grille de cartes : titre, résumé, logos de la stack, lien « Voir le projet ». Les autres projets en liste compacte en dessous.
 5. **Parcours** : frise verticale des expériences puis des formations.
+   - **Logos des écoles** à côté de chaque formation (Sorbonne Université, ESP Dakar), fichiers dans `frontend/public/logos/` (SVG ou WebP, moins de 30 Ko), associés à chaque école par une petite table de correspondance dans le frontend (comme les logos de technologies) ; texte alternatif = nom de l'école.
+   - **Petite fille qui marche** : un personnage original, simple et plat (illustration SVG maison, couleurs du thème, ordinateur portable sous le bras), avance le long de la frise **au rythme du défilement** et s'arrête à chaque étape, où l'étape s'illumine (point de la frise en violet). Animation des jambes en CSS pendant la marche, immobile à l'arrêt. Sur mobile, même principe en plus petit. Avec `prefers-reduced-motion`, le personnage reste immobile à la dernière étape.
 6. **Compétences** : une carte par catégorie, avec pastilles et logos.
 7. **Certifications**.
 8. **Contact** : formulaire (nom, email, message, champ honeypot caché), avec les états envoi / succès / erreur / « l'API se réveille, cela peut prendre une minute ».
-9. **Pied de page** : « Ce site est déployé automatiquement », version, lien vers le code source.
+9. **Pied de page** : « Ce site est déployé automatiquement », badge du workflow CI GitHub Actions, point vert avec la version déployée (lue sur `/health`, masquée si l'API ne répond pas), lien vers le code source.
 
 ## 9. Page d'un projet (`/projects/:slug`)
 
 Titre, contexte, rôle, puis **schéma d'architecture animé** (si `diagram` est renseigné : nom du composant schéma), détails en liste, **résultat mis en avant** dans un encadré accent doux, apprentissages, stack avec logos, liens dépôt et démo.
 
-Schémas à réaliser en priorité : `portfolio` (Git → CI → GHCR → Render → Neon), `kubeedge` (capteurs Cooja → mappers MQTT/CoAP → EdgeCore → CloudCore → Prometheus → HPA), `cloud-hybride` (portail → GitLab CI → OpenTofu/Ansible → Proxmox → VM et K3s).
+**Règles communes à tous les schémas**
+- Chaque boîte a une icône : le logo `react-icons` quand il existe et est fiable, sinon une icône `lucide-react` (nuage, serveur, puce, capteur, antenne, base de données, utilisateur). Aucune icône approximative.
+- Chaque zone (cadre) a une icône dans son titre. Un cadre gris en pointillés signale un encart secondaire.
+- Une flèche à deux pointes, avec un point animé dans chaque sens, montre un échange bidirectionnel.
+- Animations en CSS, désactivées avec `prefers-reduced-motion`.
+- Lecture de gauche à droite sur ordinateur, de haut en bas sur petit écran.
+
+**Schémas**
+1. `portfolio` : Git (merge sur `main`) → GitHub Actions (CI : tests, build) → GHCR (image Docker) → Render (API FastAPI) → Neon (PostgreSQL).
+2. `cloud-hybride` : une « usine logicielle » sur un tapis roulant, de gauche à droite.
+   - **Entrée** : le client fait sa demande sur un portail web.
+   - **La machine** (mise en avant : plus grande, bordure accent) : runner GitLab sur une VM Proxmox, avec 4 postes alignés sur le tapis, validate → plan → apply → configure (OpenTofu pour validate/plan/apply, Ansible pour configure). Un « colis » (la demande) avance de poste en poste, et chaque poste s'allume à son passage.
+   - **L'atelier** : Proxmox VE, où apparaissent la VM du client et son espace sur le cluster K3s (namespace isolé, Traefik).
+   - **Sortie** : livraison au client, badge « en 7 à 12 minutes au lieu de 2-3 semaines » (7 pour Linux, 12 pour Windows).
+   - **Salle de contrôle** (au-dessus du tapis) : l'admin supervise avec Prometheus et Grafana, lignes en pointillés vers la VM et le cluster.
+3. `kubeedge` : trois colonnes de gauche à droite, une VM par colonne (étiquette « VM »), empilées de haut en bas dans le même ordre sur petit écran :
+   - **Objets IoT simulés** (Cooja / Contiki-NG) : capteurs MQTT en haut, capteurs CoAP en bas ;
+   - **Edge** : Mosquitto → mapper MQTT, mapper CoAP, puis EdgeCore ; pods (1 à 3) en bas ;
+   - **Cloud** : CloudCore (reçoit le WebSocket), K3s, Prometheus → HPA.
+   - Le WebSocket EdgeCore ↔ CloudCore traverse la frontière Edge/Cloud (pulsation dans les deux sens). La boucle HPA → pods revient vers la gauche par le bas, en pointillés fins. Cycle de 8 s : la latence monte, des pods apparaissent en fondu sur l'edge, puis disparaissent quand elle redescend.
+4. `tekkilink` : GitLab CI/CD (tests, build des images Docker) → hôte Docker Compose (logo Docker, étiquette « 3 conteneurs ») avec React ↔ Node.js / Express (JWT + OTP, WebSocket) ↔ MongoDB. L'utilisateur parle au front en HTTP et à l'API en WebSocket (flux bidirectionnel).
+5. `cinedb` : GitHub Actions → Vercel (front React) et Railway (API FastAPI) ; le front appelle l'API, qui lit PostgreSQL et met en cache dans Redis. Encart « Kubernetes (Minikube) » : Ingress → front et API, HPA sur l'API.
 
 ## 10. Accessibilité et performance
 

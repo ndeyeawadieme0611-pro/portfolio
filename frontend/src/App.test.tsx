@@ -110,22 +110,61 @@ describe('Présentation', () => {
 
     expect(await screen.findByText('Disponible dès demain')).toBeVisible()
   })
+})
 
-  it('affiche la version de l’API en ligne avec un seul appel à /health', async () => {
+describe('Projets', () => {
+  it('affiche une carte par projet phare, avec un lien vers sa page', () => {
+    vi.stubGlobal('fetch', apiDown())
+    renderApp()
+
+    const list = within(screen.getByRole('list', { name: 'Projets phares' }))
+    const featured = cv.projects.filter((p) => p.featured)
+    expect(list.getAllByRole('article')).toHaveLength(featured.length)
+    for (const { slug, title, summary } of featured) {
+      expect(list.getByRole('heading', { name: title })).toBeVisible()
+      expect(list.getByText(summary)).toBeVisible()
+      const link = list.getByRole('link', { name: `Voir le projet ${title}` })
+      expect(link).toHaveAttribute('href', `/projects/${slug}`)
+    }
+  })
+
+  it('liste les autres projets à part', () => {
+    vi.stubGlobal('fetch', apiDown())
+    renderApp()
+
+    const list = within(screen.getByRole('list', { name: 'Autres projets' }))
+    const others = cv.projects.filter((p) => !p.featured)
+    expect(list.getAllByRole('listitem')).toHaveLength(others.length)
+    for (const { slug, title } of others) {
+      expect(list.getByRole('link', { name: title })).toHaveAttribute('href', `/projects/${slug}`)
+    }
+  })
+})
+
+describe('pied de page', () => {
+  const footer = () => within(screen.getByRole('contentinfo'))
+
+  it('affiche la version déployée avec un seul appel à /health', async () => {
     const fetchMock = apiUp()
     vi.stubGlobal('fetch', fetchMock)
     renderApp()
 
-    expect(await screen.findByText(/API en ligne/)).toHaveTextContent('API en ligne · abc1234')
+    expect(await footer().findByText('abc1234')).toBeVisible()
     expect(fetchMock.mock.calls.filter(([url]) => url.endsWith('/health'))).toHaveLength(1)
   })
 
-  it('masque la pastille quand l’API ne répond pas', async () => {
+  it('masque la version quand l’API ne répond pas, mais garde le badge CI et le dépôt', async () => {
     vi.stubGlobal('fetch', apiDown())
     const queryClient = renderApp()
 
     await waitFor(() => expect(queryClient.getQueryState(['health'])?.status).toBe('error'))
-    expect(screen.queryByText(/API en ligne/)).not.toBeInTheDocument()
+    expect(footer().queryByText(/Version/)).not.toBeInTheDocument()
+    const repo = cv.projects.find((p) => p.slug === 'portfolio-devops')?.repo_url
+    expect(footer().getByRole('img', { name: 'État de la CI' })).toHaveAttribute(
+      'src',
+      `${repo}/actions/workflows/ci.yml/badge.svg?branch=main`,
+    )
+    expect(footer().getByRole('link', { name: 'Code source' })).toHaveAttribute('href', repo)
   })
 })
 

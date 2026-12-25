@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 interface ProfilePhotoProps {
   name: string
   /** Adresse de la photo, ou null tant qu'elle n'existe pas : les initiales la remplacent. */
@@ -13,15 +15,18 @@ const initials = (name: string) =>
     .join('')
     .toUpperCase()
 
-/** Photo ronde avec anneau violet. */
+/** Photo ronde avec anneau violet, remplacée par les initiales si elle manque ou ne charge pas. */
 export function ProfilePhoto({ name, src }: ProfilePhotoProps) {
-  if (src) {
+  const [failed, setFailed] = useState(false)
+
+  if (src && !failed) {
     return (
       <img
         src={src}
         alt={`Portrait de ${name}`}
         width={400}
         height={400}
+        onError={() => setFailed(true)}
         className={`${FRAME} object-cover`}
       />
     )
