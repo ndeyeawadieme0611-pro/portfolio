@@ -16,7 +16,7 @@ const station = (index: number, label: string, tool: string): DiagramNode => ({
 /** « Usine logicielle » : la demande du client avance sur un tapis roulant jusqu'à la livraison. */
 export const CLOUD_HYBRIDE: Diagram = {
   description:
-    'Une usine logicielle, de gauche à droite. Entrée : le client fait sa demande sur un portail web. Machine : un runner GitLab, sur une VM Proxmox, fait passer la demande par quatre postes, validate, plan et apply avec OpenTofu, puis configure avec Ansible. Atelier : sur Proxmox VE apparaissent la VM du client et son espace isolé sur le cluster K3s, avec Traefik. Sortie : livraison au client en 7 minutes au lieu de 2 à 3 semaines. Dans la salle de contrôle, l’admin supervise la VM et le cluster avec Prometheus et Grafana.',
+    'Une usine logicielle, de gauche à droite. Entrée : le client fait sa demande sur un portail web. Machine : un runner GitLab, sur une VM Proxmox, fait passer la demande par quatre postes, validate, plan et apply avec OpenTofu, puis configure avec Ansible. Atelier : sur Proxmox VE apparaissent la VM du client et son espace isolé sur le cluster K3s, avec Traefik. Sortie : livraison au client en 7 à 12 minutes au lieu de 2 à 3 semaines. Dans la salle de contrôle, l’admin supervise la VM et le cluster avec Prometheus et Grafana.',
   nodes: {
     client: {
       label: 'Client',
@@ -114,7 +114,7 @@ export const CLOUD_HYBRIDE: Diagram = {
   },
   badges: [
     {
-      lines: ['en 7 minutes', 'au lieu de 2-3 semaines'],
+      lines: ['en 7 à 12 minutes', 'au lieu de 2-3 semaines'],
       place: { wide: [910, 186, 140, 48], compact: [74, 662, 132, 44] },
     },
   ],

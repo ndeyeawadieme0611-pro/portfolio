@@ -22,8 +22,8 @@ it.each(Object.entries(DIAGRAMS))('%s : flèches, cadres et logos existent', (_,
   expect(logos.filter((logo) => !TECH_LOGOS[logo])).toEqual([])
 })
 
-it.each(['kubeedge', 'cloud-hybride'])('%s : une icône par boîte et par zone', (name) => {
-  const { nodes, groups = {} } = DIAGRAMS[name]!
+it.each(Object.entries(DIAGRAMS))('%s : une icône par boîte et par zone', (_, diagram) => {
+  const { nodes, groups = {} } = diagram!
   const items = [...Object.values(nodes), ...Object.values(groups)]
   expect(items.filter(({ logo, icon }) => !logo && !icon)).toEqual([])
 })

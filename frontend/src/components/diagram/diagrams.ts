@@ -1,4 +1,4 @@
-import { Box, Cloud, Cpu, Radio, RadioTower, Server, type LucideIcon } from 'lucide-react'
+import { Box, Cloud, Container, Cpu, Radio, RadioTower, Server, User, type LucideIcon } from 'lucide-react'
 import { CLOUD_HYBRIDE } from './cloudHybride'
 import type { View } from './geometry'
 
@@ -86,13 +86,13 @@ export interface Diagram {
 export const DIAGRAMS: Partial<Record<string, Diagram>> = {
   portfolio: {
     description:
-      'Le code poussé sur Git déclenche GitHub Actions (tests et build), qui publie l’image Docker sur GHCR. Render la déploie, et l’API utilise la base PostgreSQL de Neon.',
+      'Un merge sur la branche main déclenche GitHub Actions (tests et build), qui publie l’image Docker sur GHCR. Render la déploie, et l’API utilise la base PostgreSQL de Neon.',
     nodes: {
-      git: { label: 'Git', detail: 'pull request', step: 0, lane: 0, logo: 'Git' },
-      ci: { label: 'GitHub Actions', detail: 'tests, build', step: 1, lane: 0, logo: 'GitHub Actions' },
-      ghcr: { label: 'GHCR', detail: 'image Docker', step: 2, lane: 0 },
+      git: { label: 'Git', detail: 'merge sur main', step: 0, lane: 0, logo: 'Git' },
+      ci: { label: 'GitHub Actions', detail: 'CI : tests, build', step: 1, lane: 0, logo: 'GitHub Actions' },
+      ghcr: { label: 'GHCR', detail: 'image Docker', step: 2, lane: 0, icon: Container },
       render: { label: 'Render', detail: 'API FastAPI', step: 3, lane: 0, logo: 'Render' },
-      neon: { label: 'Neon', detail: 'PostgreSQL', step: 4, lane: 0 },
+      neon: { label: 'Neon', detail: 'PostgreSQL', step: 4, lane: 0, logo: 'Neon' },
     },
     edges: [
       ['git', 'ci'],
@@ -233,14 +233,19 @@ export const DIAGRAMS: Partial<Record<string, Diagram>> = {
     description:
       'GitLab CI/CD teste le code et construit les images Docker, puis déploie sur un hôte Docker Compose avec trois conteneurs : le front React, l’API Node.js / Express (JWT, OTP) et MongoDB. Le front échange avec l’API, et l’API avec MongoDB. L’utilisateur parle au front en HTTP et à l’API en WebSocket, dans les deux sens.',
     nodes: {
-      ci: { label: 'GitLab CI/CD', detail: 'tests, images', step: 0, lane: 0.5, logo: 'GitLab CI/CD' },
+      ci: { label: 'GitLab CI/CD', detail: 'tests, images Docker', step: 0, lane: 0.5, logo: 'GitLab CI/CD' },
       mongo: { label: 'MongoDB', detail: 'données', step: 1.3, lane: 1, logo: 'MongoDB' },
-      api: { label: 'Node.js, Express', detail: 'API : JWT, OTP', step: 2.3, lane: 1, logo: 'Node.js' },
+      api: { label: 'Node.js, Express', detail: 'API : JWT + OTP', step: 2.3, lane: 1, logo: 'Node.js' },
       front: { label: 'React', detail: 'front', step: 3.3, lane: 0, logo: 'React' },
-      user: { label: 'Utilisateur', detail: 'navigateur', step: 4.7, lane: 1 },
+      user: { label: 'Utilisateur', detail: 'navigateur', step: 4.7, lane: 1, icon: User },
     },
     groups: {
-      host: { title: 'Hôte Docker Compose', nodes: ['mongo', 'api', 'front'] },
+      host: {
+        title: 'Hôte Docker Compose',
+        logo: 'Docker Compose',
+        tag: '3 conteneurs',
+        nodes: ['mongo', 'api', 'front'],
+      },
     },
     edges: [
       ['ci', 'host'],
@@ -252,21 +257,84 @@ export const DIAGRAMS: Partial<Record<string, Diagram>> = {
   },
   cinedb: {
     description:
-      'GitHub Actions construit et teste le code, puis déploie le front React sur Vercel et l’API FastAPI sur Railway. L’API lit PostgreSQL et met en cache dans Redis. En parallèle, une version Kubernetes (Minikube) : un Ingress dirige vers le front et l’API, et un HPA ajuste le nombre de pods de l’API.',
+      'GitHub Actions construit et teste le code, puis déploie le front React sur Vercel et l’API FastAPI sur Railway. Le front appelle l’API, qui lit PostgreSQL et met en cache dans Redis. En parallèle, une version Kubernetes (Minikube) : un Ingress dirige vers le front et l’API, et un HPA ajuste le nombre de pods de l’API.',
     nodes: {
-      ci: { label: 'GitHub Actions', detail: 'build, tests', step: 0, lane: 0.5, logo: 'GitHub Actions' },
-      vercel: { label: 'Vercel', detail: 'front React', step: 1, lane: 0, logo: 'Vercel' },
-      railway: { label: 'Railway', detail: 'API FastAPI', step: 1, lane: 1, logo: 'Railway' },
-      postgres: { label: 'PostgreSQL', detail: 'données', step: 2, lane: 0, logo: 'PostgreSQL' },
-      redis: { label: 'Redis', detail: 'cache', step: 2, lane: 1, logo: 'Redis' },
-      ingress: { label: 'Ingress', detail: 'entrée HTTP', step: 3.3, lane: 0.5 },
-      k8sFront: { label: 'Front', detail: 'React', step: 4.3, lane: 0, logo: 'React' },
-      k8sApi: { label: 'API', detail: 'FastAPI', step: 4.3, lane: 1, logo: 'FastAPI' },
-      hpa: { label: 'HPA', detail: 'nombre de pods', step: 5.3, lane: 1 },
+      ci: {
+        label: 'GitHub Actions',
+        detail: 'build, tests',
+        step: 0,
+        lane: 0.75,
+        compact: { step: 0, lane: 1 },
+        logo: 'GitHub Actions',
+      },
+      vercel: {
+        label: 'Vercel',
+        detail: 'front React',
+        step: 1,
+        lane: 0,
+        logo: 'Vercel',
+      },
+      railway: {
+        label: 'Railway',
+        detail: 'API FastAPI',
+        step: 1,
+        lane: 1.5,
+        compact: { step: 2, lane: 1 },
+        logo: 'Railway',
+      },
+      postgres: {
+        label: 'PostgreSQL',
+        detail: 'données',
+        step: 2,
+        lane: 1,
+        compact: { step: 3, lane: 0 },
+        logo: 'PostgreSQL',
+      },
+      redis: {
+        label: 'Redis',
+        detail: 'cache',
+        step: 2,
+        lane: 2,
+        compact: { step: 3, lane: 1 },
+        logo: 'Redis',
+      },
+      ingress: {
+        label: 'Ingress',
+        detail: 'entrée HTTP',
+        step: 3.3,
+        lane: 1,
+        compact: { step: 4.3, lane: 0.5 },
+        logo: 'Kubernetes',
+      },
+      k8sFront: {
+        label: 'Front',
+        detail: 'React',
+        step: 4.3,
+        lane: 0.5,
+        compact: { step: 5.3, lane: 0 },
+        logo: 'React',
+      },
+      k8sApi: {
+        label: 'API',
+        detail: 'FastAPI',
+        step: 4.3,
+        lane: 1.5,
+        compact: { step: 5.3, lane: 1 },
+        logo: 'FastAPI',
+      },
+      hpa: {
+        label: 'HPA',
+        detail: 'nombre de pods',
+        step: 5.3,
+        lane: 1.5,
+        compact: { step: 6.3, lane: 1 },
+        logo: 'Kubernetes',
+      },
     },
     groups: {
       minikube: {
         title: 'Kubernetes (Minikube)',
+        logo: 'Kubernetes',
         nodes: ['ingress', 'k8sFront', 'k8sApi', 'hpa'],
         variant: 'secondary',
       },
@@ -274,6 +342,7 @@ export const DIAGRAMS: Partial<Record<string, Diagram>> = {
     edges: [
       ['ci', 'vercel'],
       ['ci', 'railway'],
+      ['vercel', 'railway'],
       ['railway', 'postgres'],
       ['railway', 'redis'],
       ['ingress', 'k8sFront'],
