@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Préparer Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Connexion à GHCR (pas sur les PR)
         if: github.event_name != 'pull_request'
