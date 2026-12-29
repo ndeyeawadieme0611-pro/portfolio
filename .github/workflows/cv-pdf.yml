@@ -1,0 +1,66 @@
+name: CV PDF
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["data/cv.yaml", "tools/cv-pdf/**", ".github/workflows/cv-pdf.yml"]
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Générer cv.pdf
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/cv-pdf
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v7
+
+      - name: Installer la police et les bibliothèques de rendu
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            fonts-crosextra-carlito libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+
+      - name: Installer uv et Python
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          working-directory: tools/cv-pdf
+
+      - name: Générer le PDF (échoue s'il dépasse une page)
+        run: uv run --locked python generate.py cv.pdf
+
+      - name: Conserver le PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: cv-pdf
+          path: tools/cv-pdf/cv.pdf
+          if-no-files-found: error
+
+  release:
+    name: Attacher cv.pdf à la release
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Récupérer le PDF
+        uses: actions/download-artifact@v8
+        with:
+          name: cv-pdf
+
+      - name: Créer la release si besoin, puis y attacher le PDF
+        run: |
+          gh release view "$TAG" || gh release create "$TAG" --verify-tag --generate-notes
+          gh release upload "$TAG" cv.pdf --clobber

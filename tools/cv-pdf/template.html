@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>CV - {{ cv.profile.full_name }}</title>
+    <meta name="author" content="{{ cv.profile.full_name }}" />
+    <style>
+      @page { size: A4; margin: 10mm 13mm; }
+      body { margin: 0; font: 10.5pt/1.2 Carlito, sans-serif; color: #2a2730; font-variant-ligatures: none; }
+      h1, h2, h3, p, ul { margin: 0; padding: 0; }
+      a { color: #6e56cf; text-decoration: none; }
+      h1 { font-size: 20pt; line-height: 1.15; }
+      .headline { font-size: 13pt; font-weight: 600; color: #6e56cf; }
+      .links { margin-top: 1mm; }
+      .links a { margin-right: 4mm; }
+      .bio { margin-top: 1.5mm; }
+      h2 { margin: 2.4mm 0 0.8mm; border-bottom: 0.7pt solid #6e56cf; font-size: 12.5pt; color: #6e56cf; }
+      h3 { font-size: 11pt; }
+      .item { margin-bottom: 1.2mm; break-inside: avoid; }
+      .row { display: flex; justify-content: space-between; gap: 5mm; }
+      .date { white-space: nowrap; color: #6b6574; }
+      .muted { color: #6b6574; }
+      ul { padding-left: 3.6mm; }
+    </style>
+  </head>
+  <body>
+    <h1>{{ cv.profile.full_name }}</h1>
+    <p class="headline">{{ cv.profile.headline }}</p>
+    <p><strong>{{ cv.profile.availability }}</strong> | {{ cv.profile.location }}</p>
+    <p class="links">
+      <a href="{{ site_url }}">Portfolio et contact : {{ site_url | replace("https://", "") }}</a>
+      <a href="{{ cv.profile.linkedin_url }}">LinkedIn</a>
+      <a href="{{ cv.profile.github_url }}">GitHub</a>
+    </p>
+    <p class="bio">{{ cv.profile.bio.split(". ")[0] }}.</p>
+
+    <h2>Compétences</h2>
+    {% for category, names in cv.skills.items() if category != "Soft skills" %}
+    <p><strong>{{ category }} :</strong> {{ names | join(", ") }}</p>
+    {% endfor %}
+
+    <h2>Expériences professionnelles</h2>
+    {% for job in cv.experiences %}
+    <div class="item">
+      <div class="row">
+        <span><strong>{{ job.role }}</strong>, <span class="muted">{{ job.company }}</span></span>
+        <span class="date">{{ job.start_date | month }} - {{ job.end_date | month }}</span>
+      </div>
+      <ul>{% for line in job.description | bullets %}<li>{{ line }}</li>{% endfor %}</ul>
+      <p class="muted">{{ job.description | stack_line }}</p>
+    </div>
+    {% endfor %}
+
+    <h2>Projets</h2>
+    {% for project in projects %}
+    <div class="item">
+      <h3>{{ project.title }}</h3>
+      <p class="muted">{{ project.context }} <strong>Rôle : {{ project.role }}.</strong></p>
+      <p>{{ project.summary }}</p>
+      <ul>{% for line in project.details | bullets %}<li>{{ line }}</li>{% endfor %}</ul>
+      {% if project.results %}<p><strong>Résultat :</strong> {{ project.results }}</p>{% endif %}
+      <p class="muted">Stack : {{ project.stack | join(", ") }}</p>
+    </div>
+    {% endfor %}
+
+    <h2>Formation</h2>
+    {% for school in cv.education %}
+    <div class="row">
+      <span><strong>{{ school.degree }}</strong>, {{ school.school }}</span>
+      <span class="date">{{ school.start_date.year }} - {{ school.end_date.year if school.end_date else "en cours" }}</span>
+    </div>
+    {% endfor %}
+
+    <h2>Certifications</h2>
+    <p>{% for item in cv.certifications %}{{ item.name }} ({{ item.issuer }}, {{ item.obtained_on.year }}){{ ", " if not loop.last }}{% endfor %}</p>
+  </body>
+</html>

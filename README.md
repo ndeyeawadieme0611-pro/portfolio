@@ -27,7 +27,7 @@ Le navigateur charge le site, puis appelle l'API. Le contenu du CV est intégré
 ```mermaid
 flowchart LR
   PR[Pull request] --> B[Backend<br/>ruff + pytest]
-  PR --> FR[Frontend<br/>ESLint + Vitest + build]
+  PR --> FR[Frontend<br/>ESLint + Vitest + build<br/>+ Lighthouse]
   PR --> I[Image Docker<br/>build + scan Trivy]
   B --> M{Checks verts ?}
   FR --> M
@@ -41,6 +41,8 @@ flowchart LR
 - Les trois checks sont obligatoires pour merger dans `main`, qui est protégée.
 - Une image contenant une faille critique corrigeable n'est ni publiée, ni déployée.
 - Le déploiement vise l'image exacte du commit (`sha-xxxxxxx`), pas `latest`.
+- Une performance ou une accessibilité sous 90/100 (Lighthouse) bloque la pull request.
+- Chaque tag `v*` génère `cv.pdf` depuis `data/cv.yaml` et l'attache à la release GitHub.
 - Le smoke test attend que `/health` renvoie la version du commit déployé, puis vérifie que `/api/cv` sert le contenu depuis Neon.
 
 ## Stack
@@ -51,7 +53,7 @@ flowchart LR
 | Backend | Python 3.14, FastAPI, SQLAlchemy, Alembic |
 | Base de données | PostgreSQL 16 en local, Neon en production |
 | Conteneurs | Docker multi-stage, Docker Compose |
-| CI/CD | GitHub Actions, GHCR, Trivy, Dependabot |
+| CI/CD | GitHub Actions, GHCR, Trivy, Lighthouse CI, Dependabot |
 | Production | Render (site et API), Neon, Resend |
 
 ## Lancer le projet en local
@@ -107,7 +109,7 @@ Le même code tourne partout : seules les variables d'environnement changent.
 
 ## Choix techniques
 
-- **Contenu as code** : [`data/cv.yaml`](data/cv.yaml) est la source unique. Il alimente le site au build et la base au démarrage de l'API.
+- **Contenu as code** : [`data/cv.yaml`](data/cv.yaml) est la source unique. Il alimente le site au build, la base au démarrage de l'API et le CV en PDF ([`tools/cv-pdf`](tools/cv-pdf)).
 - **Migrations au démarrage** : le conteneur applique Alembic, charge le contenu, puis lance l'API.
 - **Render et Neon plutôt qu'AWS** : le site doit rester en ligne gratuitement, sans date d'expiration.
 - **Email par HTTPS** : Render bloque les ports SMTP sur son offre gratuite, l'API passe donc par Resend.
@@ -138,6 +140,4 @@ Le détail des décisions se trouve dans [`docs/architecture.md`](docs/architect
 
 ## Évolutions possibles
 
-- Mesure automatique des performances avec Lighthouse CI.
-- CV en PDF généré à chaque release.
 - Déploiement AWS à la demande avec Terraform.
