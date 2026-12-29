@@ -88,3 +88,15 @@ jobs:
         env:
           VITE_API_URL: https://portfolio-api-4ket.onrender.com
         run: npm run build
+
+      - name: Performances et accessibilité (Lighthouse)
+        run: npx --yes @lhci/cli@0.18.0 autorun
+
+      - name: Conserver les rapports Lighthouse
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-report
+          path: frontend/lighthouse-report
+          if-no-files-found: ignore
+          retention-days: 14
