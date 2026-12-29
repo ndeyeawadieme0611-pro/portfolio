@@ -100,7 +100,10 @@ describe('Présentation', () => {
     expect(link('GitHub')).toHaveAttribute('href', cv.profile.github_url)
     expect(link('Voir mes projets')).toHaveAttribute('href', '#projets')
     expect(document.getElementById('projets')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Télécharger mon CV' })).toBeDisabled()
+    expect(link('Télécharger mon CV')).toHaveAttribute(
+      'href',
+      'https://github.com/ndeyeawadieme0611-pro/portfolio/releases/latest/download/cv.pdf',
+    )
   })
 
   it('affiche la disponibilité renvoyée par l’API', async () => {

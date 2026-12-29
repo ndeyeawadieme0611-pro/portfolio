@@ -16,3 +16,6 @@ frontend/src/data/cv.json
 # Lighthouse
 .lighthouseci/
 lighthouse-report/
+
+# CV généré par la CI
+tools/cv-pdf/cv.pdf
