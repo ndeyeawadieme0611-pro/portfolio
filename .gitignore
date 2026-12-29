@@ -12,3 +12,7 @@ frontend/src/data/cv.json
 # Terraform
 .terraform/
 *.tfstate*
+
+# Lighthouse
+.lighthouseci/
+lighthouse-report/
