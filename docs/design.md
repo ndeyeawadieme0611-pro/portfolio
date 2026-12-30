@@ -7,7 +7,7 @@ Référence visuelle pour le frontend (React + Tailwind). Claude Code suit ce do
 Direction **« terminal doux »** : le site doit montrer au premier coup d'œil qu'il est fait par une ingénieure Cloud / DevOps, tout en restant lisible pour un recruteur.
 - **Tech assumé** : vocabulaire et objets du métier (commande `$ whoami`, console, statuts `Running`, version déployée en direct), police monospace visible.
 - **Vivant** : animations visibles dès l'arrivée (texte qui s'écrit, curseur, pastille qui pulse, console qui se remplit), sans gêner la lecture.
-- **Moderne et soigné** : grille de points en fond, cartes arrondies, beaucoup d'espace.
+- **Moderne et soigné** : logos de technologies flottants en fond, cartes arrondies, beaucoup d'espace.
 
 **À éviter :** fond beige ou crème, page vide, noir pur, néon / effets « hacker », plus de deux couleurs d'accent.
 
@@ -21,7 +21,6 @@ Accent **violet** sur une base **claire légèrement lavande** (thème clair) ou
 | Surface (cartes) | `#FFFFFF` | `#28252F` |
 | Surface secondaire | `#EFECF7` | `#312D39` |
 | Bordure | `#E2DDF0` | `#3B3644` |
-| Grille de points (fond) | `#DCD6F2` | `#3A3354` |
 | Console (toujours sombre) | `#1E1C24` | `#16141B` |
 | Texte principal | `#2A2730` | `#EDEAF2` |
 | Texte secondaire | `#6B6574` | `#A8A2B3` |
@@ -31,7 +30,7 @@ Accent **violet** sur une base **claire légèrement lavande** (thème clair) ou
 
 - Contraste minimum **WCAG AA** (4,5:1 pour le texte).
 - Les couleurs sont définies une seule fois comme **variables CSS / thème Tailwind** (`--color-bg`, `--color-accent`…), jamais en dur dans les composants.
-- Pas de dégradé : le relief vient de la **grille de points** (motif CSS `radial-gradient`, 18 px) en fond de la section Présentation, qui se déplace très lentement.
+- Pas de dégradé : le relief vient des **logos de technologies** (`TechBackground`, couleurs de marque, opacité 20 %) qui flottent lentement en fond de la section Présentation : 10 sur ordinateur, 5 sur mobile.
 - La **console** garde un fond sombre dans les deux thèmes (comme un vrai terminal).
 
 ## 3. Thème clair / sombre
@@ -66,7 +65,7 @@ Accent **violet** sur une base **claire légèrement lavande** (thème clair) ou
 - **Dans la Présentation (dès l'arrivée)** :
   - le titre (`headline`) **s'écrit lettre par lettre** après `$ whoami`, suivi d'un **curseur qui clignote** ;
   - la **console** affiche `$ kubectl get projets` puis les projets phares apparaissent **ligne par ligne** (sauf `portfolio-devops`, qui est le site lui-même) avec le statut `Running` en vert ;
-  - la grille de points dérive très lentement.
+  - les logos de technologies flottent en fond, chacun à son rythme (14 à 26 s).
 - **Au défilement** : apparition des sections (opacité + translation de 16 px, 500 ms), apparition en cascade des cartes de projets et des pastilles de compétences.
 - **Survol** : les cartes se soulèvent légèrement avec une bordure violette ; les logos de technos reprennent leur couleur.
 - Implémentation **CSS + IntersectionObserver** (pas de bibliothèque d'animation lourde, pour préserver le score Lighthouse).
