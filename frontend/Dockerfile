@@ -1,6 +1,5 @@
 # Contexte de build : racine du repo (docker build -f frontend/Dockerfile .)
-# Pour l'instant, seule l'étape de développement existe. Les étapes de build et Nginx
-# (image de type production) viendront avec la conteneurisation du front.
+# Étape « dev » : serveur Vite pour le local. Étape « prod » : fichiers statiques servis par Nginx.
 
 FROM node:26-alpine AS dev
 WORKDIR /repo/frontend
@@ -16,3 +15,14 @@ COPY --chown=node:node frontend/ ./
 
 EXPOSE 5173
 CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+
+# ---------- Build : fichiers statiques ----------
+FROM dev AS build
+ARG VITE_API_URL
+RUN VITE_API_URL="$VITE_API_URL" npm run build
+
+# ---------- Production : Nginx, utilisateur non-root ----------
+FROM nginxinc/nginx-unprivileged:stable-alpine AS prod
+COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /repo/frontend/dist /usr/share/nginx/html
+EXPOSE 8080

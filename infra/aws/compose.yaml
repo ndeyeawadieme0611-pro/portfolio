@@ -1,0 +1,46 @@
+# Le projet complet sur une seule machine. Variables écrites par user_data.sh.tftpl.
+name: portfolio
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+      POSTGRES_DB: app
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    image: ghcr.io/ndeyeawadieme0611-pro/portfolio-api:${API_TAG:?}
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+psycopg://app:${DB_PASSWORD:?}@db:5432/app
+      FRONTEND_URLS: ${PUBLIC_URL:?}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../..
+      dockerfile: frontend/Dockerfile
+      target: prod
+      args:
+        VITE_API_URL: ${PUBLIC_URL:?}
+    restart: unless-stopped
+    ports:
+      - "80:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:

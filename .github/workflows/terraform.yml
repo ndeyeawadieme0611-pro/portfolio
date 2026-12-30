@@ -1,0 +1,34 @@
+name: Terraform
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["infra/**", ".github/workflows/terraform.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Terraform (format + validation)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v7
+
+      - name: Installer Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+
+      - name: Vérifier le format
+        run: terraform fmt -check -diff
+
+      - name: Télécharger le provider AWS (versions figées)
+        run: terraform init -backend=false -lockfile=readonly
+
+      - name: Valider la configuration
+        run: terraform validate
