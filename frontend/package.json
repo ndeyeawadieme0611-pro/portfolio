@@ -11,7 +11,7 @@
     "predev": "npm run cv-json",
     "dev": "vite",
     "prebuild": "npm run cv-json",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/write-version.mjs",
     "preview": "vite preview",
     "lint": "eslint . --max-warnings 0",
     "pretest": "npm run cv-json",

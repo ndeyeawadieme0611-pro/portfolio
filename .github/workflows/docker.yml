@@ -73,46 +73,20 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  deploy:
-    name: Deploy to Render
+  preprod:
+    name: Préprod
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment:
-      name: production
-      url: ${{ vars.API_URL }}
-    concurrency:
-      group: deploy-production
-      cancel-in-progress: false
-    steps:
-      - name: Déployer l'image exacte de ce commit
-        env:
-          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-        run: |
-          IMG="${IMAGE}:sha-${GITHUB_SHA::7}"
-          echo "Déploiement de $IMG"
-          curl -fsS -X POST -G "$HOOK" --data-urlencode "imgURL=$IMG"
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: preprod
+    secrets: inherit
 
-      - name: Smoke test (vérifie que la nouvelle version répond)
-        env:
-          API_URL: ${{ vars.API_URL }}
-        run: |
-          EXPECTED="${GITHUB_SHA::7}"
-          for i in $(seq 1 30); do
-            BODY=$(curl -fsS "$API_URL/health" || true)
-            echo "Tentative $i/30 : $BODY"
-            if echo "$BODY" | grep -q "\"version\":\"$EXPECTED\""; then
-              echo "✅ Version $EXPECTED en ligne"
-              exit 0
-            fi
-            sleep 20
-          done
-          echo "❌ La version $EXPECTED n'est pas en ligne après 10 minutes"
-          exit 1
-
-      - name: Smoke test base de données (contenu servi depuis Neon)
-        env:
-          API_URL: ${{ vars.API_URL }}
-        run: |
-          curl -fsS "$API_URL/api/cv" | grep -q '"full_name"'
-          echo "✅ /api/cv répond avec le contenu du CV"
+  # Attend ma validation : l'environnement « production » exige un relecteur (Settings > Environments).
+  production:
+    name: Production
+    needs: preprod
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: production
+    secrets: inherit
