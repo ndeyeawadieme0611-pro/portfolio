@@ -1,0 +1,92 @@
+name: Deploy
+
+# Appelé par docker.yml, une fois par environnement : la préprod et la prod
+# suivent exactement les mêmes étapes, avec leurs propres secrets et variables.
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: "preprod ou production"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Déployer et vérifier
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.environment }}
+      url: ${{ vars.SITE_URL }}
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    env:
+      TARGET: ${{ inputs.environment }}
+      API_URL: ${{ vars.API_URL }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      IMAGE: ghcr.io/${{ github.repository_owner }}/portfolio-api
+    steps:
+      - name: Vérifier que l'API visée est bien celle de cet environnement
+        run: |
+          for i in $(seq 1 18); do
+            BODY=$(curl -fsS --max-time 60 "$API_URL/health" || true)
+            echo "Tentative $i/18 : $BODY"
+            if echo "$BODY" | grep -q "\"environment\":\"$TARGET\""; then
+              echo "✅ Cible confirmée : $TARGET"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "❌ $API_URL n'est pas l'environnement $TARGET : rien n'a été déployé"
+          exit 1
+
+      - name: Déployer l'API (image exacte de ce commit)
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          IMG="${IMAGE}:sha-${GITHUB_SHA::7}"
+          echo "Déploiement de $IMG"
+          curl -fsS -X POST -G "$HOOK" --data-urlencode "imgURL=$IMG"
+
+      - name: Vérifier l'API (bonne version, bon environnement)
+        run: |
+          EXPECTED="${GITHUB_SHA::7}"
+          for i in $(seq 1 30); do
+            BODY=$(curl -fsS "$API_URL/health" || true)
+            echo "Tentative $i/30 : $BODY"
+            if echo "$BODY" | grep -q "\"environment\":\"$TARGET\",\"version\":\"$EXPECTED\""; then
+              echo "✅ API $EXPECTED en ligne"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "❌ L'API $EXPECTED n'est pas en ligne après 10 minutes"
+          exit 1
+
+      - name: Vérifier la base (contenu servi depuis Neon)
+        run: |
+          curl -fsS "$API_URL/api/cv" | grep -q '"full_name"'
+          echo "✅ /api/cv répond avec le contenu du CV"
+
+      - name: Déployer le site (même commit que l'API)
+        env:
+          HOOK: ${{ secrets.RENDER_SITE_HOOK_URL }}
+        run: curl -fsS -X POST -G "$HOOK" --data-urlencode "ref=$GITHUB_SHA"
+
+      - name: Vérifier le site (bonne version)
+        run: |
+          EXPECTED="${GITHUB_SHA::7}"
+          for i in $(seq 1 30); do
+            BODY=$(curl -fsS "$SITE_URL/version.json" | head -c 200 || true)
+            if echo "$BODY" | grep -q "\"$EXPECTED\""; then
+              echo "✅ Site $EXPECTED en ligne : $SITE_URL"
+              exit 0
+            fi
+            echo "Tentative $i/30 : pas encore à jour"
+            sleep 20
+          done
+          echo "❌ Le site $EXPECTED n'est pas en ligne après 10 minutes"
+          exit 1

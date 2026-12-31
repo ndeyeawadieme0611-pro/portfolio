@@ -159,12 +159,12 @@ erDiagram
 
 ## 6. Environnements
 
-| | Local | Production |
-|---|---|---|
-| Front | Vite dev server (:5173) | Render Static Site |
-| API | Conteneur (:8000) | Render Web Service, image GHCR |
-| Base | Conteneur Postgres 16 + volume | Neon (`?sslmode=require`) |
-| Secrets | `.env` (non versionné) | Variables d'environnement Render + secrets GitHub |
+| | Local | Recette | Préprod | Production |
+|---|---|---|---|---|
+| Front | Vite dev server (:5173) | Nginx sur EC2 | Render Static Site | Render Static Site |
+| API | Conteneur (:8000) | Conteneur, image GHCR | Render Web Service, image GHCR | Render Web Service, même image |
+| Base | Conteneur Postgres 18 + volume | Conteneur Postgres 18 | Neon, projet séparé | Neon (`?sslmode=require`) |
+| Secrets | `.env` (non versionné) | Créés sur le serveur | Render + environnement GitHub `preprod` | Render + environnement GitHub `production` |
 
 ## 7. Pipeline CI/CD
 
@@ -177,15 +177,16 @@ flowchart LR
   IMG --> OK{Tous verts ?}
   LH --> OK
   OK -- merge main --> PUSH[push image GHCR\ntags sha + latest]
-  PUSH --> HOOK[deploy hook Render]
-  HOOK --> SMOKE[smoke test /health\navec retries]
+  PUSH --> PRE[préprod Render\ndéploiement + vérifications]
+  PRE --> VAL{validation manuelle}
+  VAL --> PROD[production Render\nmême image + vérifications]
   TAG[tag vX.Y.Z] --> PDF[génération cv.pdf]
   PDF --> REL[GitHub Release\n+ cv.pdf]
 ```
 
 - `main` est protégée : merge impossible si un check est rouge.
-- Secrets GitHub : `RENDER_DEPLOY_HOOK_URL` (le push sur GHCR utilise `GITHUB_TOKEN`).
-- Le front est reconstruit par Render à chaque push sur `main` (build : `npm ci && npm run build`, dossier publié : `frontend/dist`, variable `VITE_API_URL` définie dans Render).
+- Chaque environnement GitHub (`preprod`, `production`) a ses propres secrets `RENDER_DEPLOY_HOOK_URL` et `RENDER_SITE_HOOK_URL`, et ses variables `API_URL` et `SITE_URL`.
+- Le front est reconstruit par Render quand le workflow l'appelle, au même commit que l'API (build : `npm ci && npm run build`, dossier publié : `frontend/dist`, variable `VITE_API_URL` définie dans Render).
 
 ## 8. Sécurité
 

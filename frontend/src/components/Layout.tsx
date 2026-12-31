@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router'
+import { EnvironmentBadge } from './EnvironmentBadge'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { useScrollOnNavigation } from './useScrollOnNavigation'
@@ -14,6 +15,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <EnvironmentBadge />
     </>
   )
 }

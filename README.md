@@ -33,9 +33,9 @@ flowchart LR
   FR --> M
   I --> M
   M -- merge sur main --> P[Build + scan<br/>puis push GHCR]
-  P --> R[Déploiement Render]
-  R --> S[Smoke tests<br/>version + base]
-  M -- merge sur main --> W[Site reconstruit<br/>par Render]
+  P --> R[Préprod<br/>déploiement + vérifications]
+  R --> V{Validation<br/>manuelle}
+  V -- même image --> S[Production<br/>déploiement + vérifications]
 ```
 
 - Les trois checks sont obligatoires pour merger dans `main`, qui est protégée.
@@ -43,7 +43,23 @@ flowchart LR
 - Le déploiement vise l'image exacte du commit (`sha-xxxxxxx`), pas `latest`.
 - Une performance ou une accessibilité sous 90/100 (Lighthouse) bloque la pull request.
 - Chaque tag `v*` génère `cv.pdf` depuis `data/cv.yaml` et l'attache à la release GitHub.
-- Le smoke test attend que `/health` renvoie la version du commit déployé, puis vérifie que `/api/cv` sert le contenu depuis Neon.
+- Chaque déploiement vérifie la version et l'environnement de l'API, le contenu servi depuis Neon, puis la version du site.
+- La production n'est mise à jour qu'après une validation manuelle, avec l'image déjà testée en préprod.
+
+## Environnements
+
+| | Local | Recette | Préprod | Production |
+|---|---|---|---|---|
+| Rôle | Développer | Essayer une branche avant le merge | Répétition générale | Visiteurs |
+| Où | Docker Compose | AWS, à la demande (Terraform) | Render | Render |
+| Déclenchement | `make up` | `terraform apply` | Automatique, à chaque merge | Validation manuelle |
+| API | Construite sur place | Image GHCR | Image GHCR du commit | La même image que la préprod |
+| Base | Conteneur PostgreSQL 18, volume Docker | Conteneur PostgreSQL 18, supprimé avec le serveur | Neon, projet séparé | Neon |
+| Migrations et contenu | `make migrate`, `make seed` | Au démarrage de l'API | Au démarrage de l'API | Au démarrage de l'API |
+| Emails | Facultatifs | Non | Non | Oui |
+| `ENVIRONMENT` | `local` | `recette` | `preprod` | `production` |
+
+Hors production, une étiquette `env: ...` s'affiche en bas du site.
 
 ## Stack
 
@@ -51,7 +67,7 @@ flowchart LR
 |---|---|
 | Frontend | React, TypeScript, Vite, Tailwind CSS, TanStack Query |
 | Backend | Python 3.14, FastAPI, SQLAlchemy, Alembic |
-| Base de données | PostgreSQL 16 en local, Neon en production |
+| Base de données | PostgreSQL 18 (conteneur en local, Neon en préprod et en production) |
 | Conteneurs | Docker multi-stage, Docker Compose |
 | CI/CD | GitHub Actions, GHCR, Trivy, Lighthouse CI, Dependabot |
 | Infrastructure as Code | Terraform (AWS, à la demande) |
@@ -114,7 +130,7 @@ Le même code tourne partout : seules les variables d'environnement changent.
 |---|---|---|
 | `DATABASE_URL` | API | Connexion à PostgreSQL |
 | `FRONTEND_URLS` | API | Origines autorisées (CORS) |
-| `ENVIRONMENT` | API | `local` ou `production` |
+| `ENVIRONMENT` | API | `local`, `recette`, `preprod` ou `production` |
 | `RESEND_API_KEY` | API | Clé d'envoi des emails (facultative) |
 | `CONTACT_EMAIL_TO` | API | Destinataire des notifications (facultative) |
 | `VITE_API_URL` | Build du site | Adresse de l'API |

@@ -41,7 +41,7 @@ L'architecture détaillée et les décisions sont dans `docs/architecture.md`.
 | Backend | Python 3.12, FastAPI, Pydantic Settings, SQLAlchemy 2, Alembic, driver `psycopg` (v3) |
 | Tests back | pytest + httpx, ruff (lint + format) |
 | Gestion deps Python | `uv` |
-| Base | PostgreSQL 16 (conteneur en local, Neon en prod) |
+| Base | PostgreSQL 18 (conteneur en local, Neon en prod) |
 | Conteneurs | Docker multi-stage, utilisateur non-root, Docker Compose en local |
 | CI/CD | GitHub Actions, images sur GHCR, Trivy, Lighthouse CI |
 | Prod | Render (Static Site pour le front, Web Service pour l'API) + Neon |
