@@ -11,7 +11,6 @@
   --color-surface: #ffffff;
   --color-surface-2: #efecf7;
   --color-border: #e2ddf0;
-  --color-grid: #dcd6f2;
   --color-console: #1e1c24;
   --color-text: #2a2730;
   --color-muted: #6b6574;
@@ -42,7 +41,6 @@
   --color-surface: #28252f;
   --color-surface-2: #312d39;
   --color-border: #3b3644;
-  --color-grid: #3a3354;
   --color-text: #edeaf2;
   --color-muted: #a8a2b3;
   --color-accent: #a694f0;
@@ -81,23 +79,13 @@
   }
 }
 
-/* Grille de points de la Présentation. Le calque dépasse de 18 px (un motif) et glisse
-   d'exactement 18 px : la boucle est invisible. On anime transform, peu coûteux pour le navigateur. */
+/* Logos qui flottent en fond de la Présentation (TechBackground). Très transparents : le texte
+   passe avant. On anime transform, peu coûteux pour le navigateur. */
 @layer components {
-  .dot-grid {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-  }
-
-  .dot-grid::before {
-    content: '';
+  .tech-float {
     position: absolute;
-    inset: -18px;
-    z-index: -1;
-    background-image: radial-gradient(var(--color-grid) 1.5px, transparent 1.5px);
-    background-size: 18px 18px;
-    animation: grid-drift 12s linear infinite;
+    opacity: 0.2;
+    animation: tech-float 20s ease-in-out infinite;
   }
 }
 
@@ -343,9 +331,19 @@
   }
 }
 
-@keyframes grid-drift {
-  to {
-    transform: translate(18px, 18px);
+@keyframes tech-float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(45px, -35px) rotate(10deg);
+  }
+  50% {
+    transform: translate(15px, 40px) rotate(-6deg);
+  }
+  75% {
+    transform: translate(-40px, 10px) rotate(-12deg);
   }
 }
 
