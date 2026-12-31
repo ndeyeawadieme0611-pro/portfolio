@@ -54,6 +54,7 @@ flowchart LR
 | Base de données | PostgreSQL 16 en local, Neon en production |
 | Conteneurs | Docker multi-stage, Docker Compose |
 | CI/CD | GitHub Actions, GHCR, Trivy, Lighthouse CI, Dependabot |
+| Infrastructure as Code | Terraform (AWS, à la demande) |
 | Production | Render (site et API), Neon, Resend |
 
 ## Lancer le projet en local
@@ -84,6 +85,26 @@ Autres commandes utiles :
 | `make lint` | Lint du backend et du frontend |
 | `make logs` | Logs en continu |
 | `make down` | Arrête tout, les données sont conservées |
+
+## Déployer sur AWS à la demande
+
+[`infra/terraform`](infra/terraform) crée un réseau, un pare-feu et un serveur EC2 qui lance le site, l'API et PostgreSQL. Cet environnement sert aux démonstrations : il est détruit juste après, et le site public reste sur Render.
+
+Prérequis : Terraform 1.15 ou plus, AWS CLI 2.32 ou plus et un compte AWS.
+
+```bash
+aws login
+cd infra/terraform
+terraform init
+terraform plan      # simulation : 9 ressources à créer
+terraform apply     # affiche l'adresse du site, prêt en 5 à 10 minutes
+terraform destroy   # supprime tout
+```
+
+- Seul le port 80 est ouvert : ni SSH, ni accès direct à la base.
+- Pas de NAT Gateway, facturée à l'heure et inutile ici.
+- Le mot de passe de la base est créé sur le serveur : il n'est ni dans git, ni dans l'état Terraform.
+- Le code Terraform est vérifié sur chaque pull request qui le modifie (format et validation).
 
 ## Configuration
 
@@ -140,4 +161,5 @@ Le détail des décisions se trouve dans [`docs/architecture.md`](docs/architect
 
 ## Évolutions possibles
 
-- Déploiement AWS à la demande avec Terraform.
+- HTTPS et nom de domaine sur l'environnement AWS.
+- État Terraform partagé et verrouillé dans S3, pour travailler à plusieurs.

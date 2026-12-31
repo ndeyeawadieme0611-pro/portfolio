@@ -1,0 +1,28 @@
+#!/bin/bash
+# Installe Docker, récupère le projet et le démarre. Logs : /var/log/cloud-init-output.log
+set -euo pipefail
+
+echo "==> Installation de Docker"
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -q
+apt-get install -yq docker.io docker-buildx docker-compose-v2 git
+
+echo "==> Adresse publique du serveur"
+TOKEN=$(curl -sf -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 60")
+PUBLIC_IP=$(curl -sf -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4)
+
+echo "==> Récupération du projet (${git_ref})"
+git clone --depth 1 --branch "${git_ref}" https://github.com/ndeyeawadieme0611-pro/portfolio.git /opt/portfolio
+cd /opt/portfolio/infra/aws
+
+# Mot de passe créé sur le serveur : il n'est ni dans git, ni dans l'état Terraform.
+umask 077
+cat > .env <<EOF
+DB_PASSWORD=$(openssl rand -hex 24)
+API_TAG=${api_tag}
+PUBLIC_URL=http://$PUBLIC_IP
+EOF
+
+echo "==> Démarrage du projet"
+docker compose up -d --build --wait
+echo "==> PORTFOLIO PRET : http://$PUBLIC_IP"
