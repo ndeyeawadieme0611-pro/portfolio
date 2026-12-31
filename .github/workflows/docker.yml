@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Préparer Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Construire l'image à scanner (sans la publier)
         uses: docker/build-push-action@v7
