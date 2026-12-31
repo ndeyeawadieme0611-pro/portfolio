@@ -9,6 +9,7 @@ import { ProfilePhoto } from '../components/ProfilePhoto'
 import { ProjectsConsole } from '../components/ProjectsConsole'
 import { ProjectsSection } from '../components/ProjectsSection'
 import { SkillsSection } from '../components/SkillsSection'
+import { TechBackground } from '../components/TechBackground'
 import { TypedText } from '../components/TypedText'
 import { THIS_SITE } from '../site'
 
@@ -28,8 +29,9 @@ export function Home() {
       <meta name="description" content={profile.headline} />
       <section
         id="presentation"
-        className="dot-grid lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center"
+        className="relative isolate overflow-hidden lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center"
       >
+        <TechBackground />
         {/* Mobile : photo, texte, console. Ordinateur : texte à gauche, photo et console à droite. */}
         <div className="mx-auto grid w-full max-w-page gap-10 px-4 py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-x-14">
           <div className="justify-self-center lg:col-start-2 lg:row-start-1 lg:self-end">
